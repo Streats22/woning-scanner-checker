@@ -72,4 +72,11 @@ return [
         'app_name' => env('OPENROUTER_APP_NAME', env('APP_NAME')),
     ],
 
+    /*
+     * Aanmeldformulier verhuurplatforms (/aanmelden-huurplatform). Ontvanger van de notificatiemail.
+     */
+    'platform_applications' => [
+        'to' => env('PLATFORM_APPLICATION_MAIL_TO', 'info@streatsdesign.nl'),
+    ],
+
 ];

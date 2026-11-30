@@ -400,5 +400,55 @@
     "breadcrumbAria": "Breadcrumb",
     "keywords": "rental scam Netherlands, fake rental listing, spot a rental scam, housing scam, check rental listing, rental fraud signs, room scam",
     "faqLink": "Also read the guide: how to spot a rental scam"
+  },
+  "apply": {
+    "metaTitle": "Submit your rental platform for our safe renting tips | De Huur Radar",
+    "metaDescription": "Run a rental platform or letting company with a page about searching safely? Apply to be mentioned, with a source link, in the FAQ or rental sites overview of De Huur Radar.",
+    "back": "Back to rental sites",
+    "title": "Submit your rental platform",
+    "intro": "Do you work at a rental platform or letting company with a page about searching safely? Apply here. We review every submission ourselves and only mention platforms that genuinely help people looking for a home.",
+    "groupPlatform": "About the platform",
+    "groupContact": "Contact person",
+    "optional": "(optional)",
+    "fields": {
+      "platform_name": "Platform or company name",
+      "website_url": "Website",
+      "safety_url": "Link to your page about searching safely",
+      "description": "Short description",
+      "contact_name": "Your name",
+      "contact_role": "Job title",
+      "contact_email": "Email address",
+      "message": "Additional note or question"
+    },
+    "hints": {
+      "safety_url": "For example a page with tips against scams or fake listings. We link to it as a source.",
+      "description": "Two or three sentences we may use: what the platform does, who it is for, and what makes it trustworthy."
+    },
+    "consent": "I agree that De Huur Radar uses these details to review my submission and contact me.",
+    "privacy": "We only use your details for this submission and never share them. Want them removed? Email info{'@'}streatsdesign.nl.",
+    "submit": "Send submission",
+    "submitting": "Sending…",
+    "successTitle": "Thanks, we received your submission",
+    "successText": "We will look at your platform and the information you sent, and get back to you by email within a few working days. Nothing goes online before we have agreed on it with you.",
+    "successBack": "To rental sites",
+    "howTitle": "How it works",
+    "howStep1": "You send a short description and a link to your page about searching safely.",
+    "howStep2": "We check the site and the information ourselves. Inclusion is free and never automatic.",
+    "howStep3": "If approved, we mention your platform with a source link in the FAQ or the rental sites overview. We let you know before it goes live.",
+    "questions": "Questions? Email",
+    "errors": {
+      "required": "Please fill in this field.",
+      "url": "Enter a full link starting with https://",
+      "email": "Enter a valid email address.",
+      "description": "Write at least a few words (20 characters or more).",
+      "consent": "Please tick this box, otherwise we cannot process your submission.",
+      "invalid": "Please check this field.",
+      "tooMany": "You have just sent a few submissions. Please try again in ten minutes.",
+      "generic": "Sending failed. Please try again later or email us at info{'@'}streatsdesign.nl.",
+      "expired": "The form was open for too long. Please click send once more."
+    },
+    "ctaText": "Work at a rental platform with tips on searching safely?",
+    "ctaLink": "Submit your platform",
+    "footerLink": "Submit a platform"
   }
 }
