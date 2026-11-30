@@ -17,6 +17,11 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        // Fouten naar Streats HQ (Sites › site › Fouten). Doet niets zonder COCKPIT_ERRORS_URL/TOKEN.
+        $exceptions->report(function (Throwable $e) {
+            app(\App\Support\CockpitErrorReporter::class)->report($e);
+        });
+
         $exceptions->shouldRenderJsonWhen(function (Request $request, Throwable $e) {
             return $request->is('api/*') || $request->expectsJson();
         });
