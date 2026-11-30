@@ -49,6 +49,11 @@ export const faqSources: FaqSource[] = [
     url: 'https://www.pararius.nl/nieuws/wat-pararius-doet-om-fraude-te-voorkomen',
   },
   {
+    title: 'Huurwoningen.nl: veilig huren',
+    titleEn: 'Huurwoningen.nl: safe renting',
+    url: 'https://www.huurwoningen.nl/content/veiligheid/',
+  },
+  {
     title: 'Fraudehelpdesk.nl',
     titleEn: 'Fraudehelpdesk.nl (Dutch fraud helpdesk)',
     url: 'https://www.fraudehelpdesk.nl/',

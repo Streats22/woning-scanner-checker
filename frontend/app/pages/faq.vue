@@ -32,7 +32,27 @@
                 role="listitem"
               >
                 <summary class="faq-item__summary">{{ t('faq.q' + n) }}</summary>
-                <p class="faq-item__body">{{ t('faq.a' + n) }}</p>
+                <div class="faq-item__body">
+                  <p class="faq-item__text">{{ t('faq.a' + n) }}</p>
+                  <ul
+                    v-if="n === PLATFORM_QUESTION_ID"
+                    class="faq-platforms"
+                    :aria-label="t('faq.platformLinksLabel')"
+                  >
+                    <li v-for="page in platformSafetyPages" :key="page.url" class="faq-platforms__item">
+                      <a
+                        class="faq-sources__link"
+                        :href="page.url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >{{ locale === 'nl' ? page.linkNl : page.linkEn }}</a>
+                      <p
+                        v-if="locale === 'nl' ? page.descriptionNl : page.descriptionEn"
+                        class="faq-platforms__desc"
+                      >{{ locale === 'nl' ? page.descriptionNl : page.descriptionEn }}</p>
+                    </li>
+                  </ul>
+                </div>
               </details>
             </div>
 
@@ -71,14 +91,18 @@
 
 <script setup lang="ts">
 import { faqSources } from '~/data/faqSources'
+import { platformSafetyPages } from '~/data/platformSafetyPages'
 import { SCAM_GUIDE_PATH } from '~/data/scamGuide'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const baseUrl = useWscSiteBase()
 
-/** 11–13 eerst: sluiten aan op veelgezochte vragen (“woningadvertentie betrouwbaar”, “scam woning”). */
-const faqQuestionIds = [11, 12, 13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const
+/** 14 = tips van huurplatforms zelf, met links uit `platformSafetyPages`. */
+const PLATFORM_QUESTION_ID = 14
+
+/** 11–14 eerst: sluiten aan op veelgezochte vragen (“woningadvertentie betrouwbaar”, “scam woning”). */
+const faqQuestionIds = [11, 12, 13, 14, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const
 
 const faqJsonLd = computed(() => {
   const base = baseUrl.value
@@ -261,6 +285,23 @@ useHead(() => ({
   max-width: 70ch;
   line-height: 1.6;
   color: var(--text-secondary);
+}
+
+.faq-item__text {
+  margin: 0;
+}
+
+.faq-platforms {
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.faq-platforms__desc {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
 }
 
 .faq-sources-details {
