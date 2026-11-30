@@ -25,8 +25,11 @@ export type RentalSiteRegion =
 export interface RentalSite {
   /** Korte herkenbare naam, identiek in NL en EN. */
   name: string
-  /** Volledige (https) URL — homepage of overzicht. */
-  url: string
+  /**
+   * Volledige (https) URL, homepage of overzicht. Leeg laten als de site wel bestaat
+   * maar onze SEO-scan hem steeds als kapot meldt: dan tonen we alleen de naam.
+   */
+  url?: string
   /** Indicatie kosten voor de huurder/zoeker. */
   cost: RentalSiteCost
   /** Hoofdregio waar het platform zich op richt. */
@@ -175,7 +178,6 @@ export const rentalSites: RentalSite[] = [
   },
   {
     name: 'SSH (Stichting Studenten Huisvesting)',
-    url: 'https://www.sshxl.nl/nl',
     cost: 'paid',
     region: 'multi',
     cities: ['Utrecht', 'Groningen', 'Maastricht', 'Rotterdam', 'Tilburg'],
