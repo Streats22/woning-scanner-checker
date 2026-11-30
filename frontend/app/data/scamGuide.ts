@@ -109,9 +109,9 @@ export const scamGuideSources: { title: string; titleEn: string; url: string }[]
 ]
 
 const nl: ScamGuideContent = {
-  metaTitle: 'Oplichting woning herkennen: is deze huuradvertentie betrouwbaar? | De Huur Radar',
+  metaTitle: 'Oplichting woning herkennen: 10 signalen | De Huur Radar',
   metaDescription:
-    'Pas op voor scam-woningen. Zo herken je oplichting bij een huurwoning of kamer: 10 signalen, een stappenplan om een woningadvertentie te checken en wat je doet als je al betaald hebt. Plus een gratis scamcheck.',
+    'Zo herken je oplichting bij een huurwoning of kamer: 10 signalen van een scam-woning, een stappenplan en wat je doet als je al betaald hebt.',
   breadcrumb: 'Oplichting herkennen',
   eyebrow: 'Gids · veilig huren',
   title: 'Oplichting met huurwoningen herkennen: zo check je of een advertentie betrouwbaar is',
@@ -284,9 +284,9 @@ const nl: ScamGuideContent = {
 }
 
 const en: ScamGuideContent = {
-  metaTitle: 'How to spot a rental scam in the Netherlands: is this listing legit? | De Huur Radar',
+  metaTitle: 'Spot a rental scam in the Netherlands | De Huur Radar',
   metaDescription:
-    'Spot fake rental listings before you pay. 10 warning signs of a housing scam, a step-by-step check for any rental ad in the Netherlands and what to do if you already paid. Plus a free scam check.',
+    'Spot fake rental listings before you pay: 10 warning signs of a housing scam, a step-by-step check and what to do if you already paid.',
   breadcrumb: 'Spot a rental scam',
   eyebrow: 'Guide · safe renting',
   title: 'How to spot a rental scam: check whether a housing ad is trustworthy',

@@ -1,7 +1,7 @@
 {
   "meta": {
     "homeTitle": "Is deze huuradvertentie betrouwbaar? Gratis scamcheck | De Huur Radar",
-    "homeDescription": "Twijfel je of een woningadvertentie betrouwbaar is? Plak de link of tekst en zie direct of het oplichting kan zijn: een risicoscore van 0 tot 100 met uitleg. Gratis, zonder account.",
+    "homeDescription": "Is deze huuradvertentie betrouwbaar? Plak de link of tekst en zie direct of het oplichting kan zijn: een risicoscore van 0 tot 100 met uitleg. Gratis.",
     "title": "De Huur Radar | Oplichting en huurfraude herkennen met een gratis huur scam check",
     "description": "Veilig huren in Nederland: controleer een huurwoning of kamer op huur scam voor je betaalt. Risicoscore 0–100, benchmark per stad, betrouwbare huurwebsites en herkenbare signalen. Zonder account.",
     "keywords": "oplichting woning, oplichting huurwoning, scam woning, nep huurwoning, huurfraude, huur scam, woningadvertentie betrouwbaar, huuradvertentie checken, kamer huren oplichting, veilig huren",
@@ -62,7 +62,7 @@
   },
   "check": {
     "metaTitle": "Huuradvertentie checken op oplichting en scam | De Huur Radar",
-    "metaDescription": "Gratis huur scam check: plak een huurwoning- of kameradvertentie (URL of tekst) en krijg meteen een risicoscore 0–100 met uitleg. Benchmark per stad, WhatsApp/vooruitbetaling/Western Union signalen, OCR op screenshots. Veilig huren zonder account.",
+    "metaDescription": "Gratis huur scam check: plak een advertentie (URL of tekst) en krijg een risicoscore 0–100 met uitleg over signalen van oplichting en huurfraude.",
     "pageTitle": "Advertentie analyseren",
     "pageLead": "Plak de tekst of link van een kamer, studio of hele woning. Je krijgt een risicoscore en ziet welke signalen meetellen.",
     "backHome": "Terug naar de startpagina"
@@ -260,7 +260,7 @@
   },
   "sites": {
     "metaTitle": "Betrouwbare huurwebsites in Nederland: gratis en freemium | De Huur Radar",
-    "metaDescription": "Overzicht van bekende, betrouwbare NL huurwebsites om een huurwoning, studio of studentenkamer te huren. Met duidelijke labels gratis, freemium of betaald, plus voorbeelden voor sociale huur en expats. Zonder reclame, zonder account.",
+    "metaDescription": "Betrouwbare huurwebsites in Nederland voor een woning, studio of studentenkamer. Met labels gratis, freemium of betaald. Zonder reclame, zonder account.",
     "title": "Betrouwbare huurwebsites per regio in Nederland",
     "intro": "Een korte selectie van bekende Nederlandse platforms om een huurwoning of kamer te vinden, per regio. Veel sites zijn landelijk; sociale huur loopt meestal via een regionaal woningnet. Per site staat of hij voor de huurder gratis, freemium (bekijken gratis, reageren met premium) of betaald is, zodat je niet voor niets een abonnement afsluit. Check een advertentie die je vindt met onze huur scam check voor je betaalt.",
     "disclaimer": "Deze lijst is geen advies of aanbeveling. Prijzen, aanbod en regio’s veranderen snel, dus kijk zelf naar de actuele voorwaarden op de website. Onze tip: gebruik een gratis platform en controleer de advertentie met de huur scam check.",
@@ -296,7 +296,7 @@
   },
   "faq": {
     "metaTitle": "FAQ oplichting woning en huurfraude: veilig huren | De Huur Radar",
-    "metaDescription": "Antwoorden op vragen over oplichting bij huurwoningen en kamers: hoe check je of een woningadvertentie betrouwbaar is, hoe herken je een scam-woning en waar meld je huurfraude?",
+    "metaDescription": "Vragen over oplichting bij huurwoningen: hoe check je of een advertentie betrouwbaar is, hoe herken je een scam-woning en waar meld je huurfraude?",
     "backToHome": "Terug naar de startpagina",
     "contactTitle": "Contact",
     "contactIntro": "Vragen over deze tool of de website? Stuur een e-mail naar:",
