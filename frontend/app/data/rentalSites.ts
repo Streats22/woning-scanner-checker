@@ -91,7 +91,7 @@ export const rentalSites: RentalSite[] = [
   },
   {
     name: 'Vesteda',
-    url: 'https://www.vesteda.com/nl/woning-huren',
+    url: 'https://www.vesteda.com/nl/consument/aanbod-bekijken',
     cost: 'free',
     region: 'landelijk',
     noteNl: 'Grote institutionele verhuurder (vrije sector); reageren is gratis.',
@@ -99,7 +99,7 @@ export const rentalSites: RentalSite[] = [
   },
   {
     name: 'Bouwinvest',
-    url: 'https://www.bouwinvest.com/woning-huren/',
+    url: 'https://www.wonenbijbouwinvest.nl/huuraanbod',
     cost: 'free',
     region: 'landelijk',
     noteNl: 'Grote institutionele verhuurder; reageren via de website is gratis.',
@@ -175,7 +175,7 @@ export const rentalSites: RentalSite[] = [
   },
   {
     name: 'SSH (Stichting Studenten Huisvesting)',
-    url: 'https://www.sshxl.nl/',
+    url: 'https://www.sshxl.nl/nl',
     cost: 'paid',
     region: 'multi',
     cities: ['Utrecht', 'Groningen', 'Maastricht', 'Rotterdam', 'Tilburg'],
@@ -266,7 +266,7 @@ export const rentalSites: RentalSite[] = [
   },
   {
     name: 'Spotahome',
-    url: 'https://www.spotahome.com/nl',
+    url: 'https://www.spotahome.com/',
     cost: 'freemium',
     region: 'internationaal',
     noteNl: 'Online bemiddeling met geverifieerde panden; servicekosten bij boeking.',

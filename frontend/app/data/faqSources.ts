@@ -84,14 +84,14 @@ export const faqSources: FaqSource[] = [
     url: 'https://www.consumentenbond.nl/wonen/',
   },
   {
-    title: 'NVM: verhuurders & consument',
-    titleEn: 'NVM: landlords & consumers',
-    url: 'https://www.nvm.nl/consument/',
+    title: 'NVM: een huis huren',
+    titleEn: 'NVM: renting a home (NL)',
+    url: 'https://www.nvm.nl/wonen/huren/een-huis-huren/',
   },
   {
-    title: 'ACM: consumentenbescherming',
-    titleEn: 'ACM: consumer protection (NL)',
-    url: 'https://www.acm.nl/nl/onderwerpen/consumentenbescherming',
+    title: 'ACM ConsuWijzer: advies voor consumenten',
+    titleEn: 'ACM ConsuWijzer: consumer advice (NL)',
+    url: 'https://consument.acm.nl/',
   },
   {
     title: 'Marktplaats: veiligheidscentrum',
@@ -109,9 +109,9 @@ export const faqSources: FaqSource[] = [
     url: 'https://www.rijksoverheid.nl/onderwerpen/huurwoning',
   },
   {
-    title: 'EC Europa: consumentenrechten',
-    titleEn: 'EU: consumer rights',
-    url: 'https://european-union.europa.eu/topics/consumer-rights_nl',
+    title: 'Your Europe (EU): consumentenrechten',
+    titleEn: 'Your Europe (EU): consumer rights',
+    url: 'https://europa.eu/youreurope/citizens/consumers/index_nl.htm',
   },
   {
     title: 'Nibud: budget & wonen',
@@ -124,9 +124,9 @@ export const faqSources: FaqSource[] = [
     url: 'https://www.avrotros.nl/radar/',
   },
   {
-    title: 'Wikipedia: rental fraud (context, internationaal)',
-    titleEn: 'Wikipedia: rental scam (international context)',
-    url: 'https://en.wikipedia.org/wiki/Rental_scam',
+    title: 'Wikipedia: voorschotfraude (context, internationaal)',
+    titleEn: 'Wikipedia: advance-fee scam (international context)',
+    url: 'https://en.wikipedia.org/wiki/Advance-fee_scam',
   },
   {
     title: 'Huurcommissie: geschillen over huurprijs, servicekosten en meer',
