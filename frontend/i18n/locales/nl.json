@@ -441,7 +441,8 @@
       "consent": "Vink dit aan, anders kunnen we je aanmelding niet in behandeling nemen.",
       "invalid": "Controleer dit veld.",
       "tooMany": "Je hebt net al een paar keer verstuurd. Probeer het over tien minuten opnieuw.",
-      "generic": "Versturen lukte niet. Probeer het later opnieuw of mail ons op info{'@'}streatsdesign.nl."
+      "generic": "Versturen lukte niet. Probeer het later opnieuw of mail ons op info{'@'}streatsdesign.nl.",
+      "expired": "Het formulier stond te lang open. Klik nog een keer op versturen."
     },
     "ctaText": "Werk je bij een huurplatform met tips over veilig zoeken?",
     "ctaLink": "Meld je platform aan",

@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * Validatie voor POST /api/platform-aanmelding.
- * `bedrijf_fax` is een honeypot (verborgen veld) en `elapsed_ms` de invultijd; beide checkt de controller.
+ * `referentie_code` is een honeypot (verborgen veld) en `form_token` het servertoken; beide checkt de controller.
  */
 class PlatformApplicationRequest extends FormRequest
 {
@@ -28,8 +28,8 @@ class PlatformApplicationRequest extends FormRequest
             'message' => ['nullable', 'string', 'max:2000'],
             'consent' => ['accepted'],
             'locale' => ['sometimes', 'string', 'in:nl,en'],
-            'bedrijf_fax' => ['nullable', 'string', 'max:255'],
-            'elapsed_ms' => ['nullable', 'integer', 'min:0'],
+            'referentie_code' => ['nullable', 'string', 'max:255'],
+            'form_token' => ['nullable', 'string', 'max:1000'],
         ];
     }
 

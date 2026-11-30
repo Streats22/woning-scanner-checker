@@ -441,7 +441,8 @@
       "consent": "Please tick this box, otherwise we cannot process your submission.",
       "invalid": "Please check this field.",
       "tooMany": "You have just sent a few submissions. Please try again in ten minutes.",
-      "generic": "Sending failed. Please try again later or email us at info{'@'}streatsdesign.nl."
+      "generic": "Sending failed. Please try again later or email us at info{'@'}streatsdesign.nl.",
+      "expired": "The form was open for too long. Please click send once more."
     },
     "ctaText": "Work at a rental platform with tips on searching safely?",
     "ctaLink": "Submit your platform",

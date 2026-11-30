@@ -87,8 +87,8 @@
 
                 <!-- Honeypot: onzichtbaar voor mensen, bots vullen het in. -->
                 <div class="apply-hp" aria-hidden="true">
-                  <label for="ap-fax">Fax</label>
-                  <input id="ap-fax" v-model="honeypot" type="text" name="bedrijf_fax" tabindex="-1" autocomplete="off">
+                  <label for="ap-ref">Laat dit veld leeg</label>
+                  <input id="ap-ref" v-model="honeypot" type="text" name="referentie_code" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore>
                 </div>
 
                 <div class="apply-consent">
@@ -154,10 +154,29 @@ const generalError = ref('')
 const pending = ref(false)
 const sent = ref(false)
 const doneEl = ref<HTMLElement | null>(null)
-let startedAt = 0
+const formToken = ref('')
+let tokenTimer: ReturnType<typeof setInterval> | undefined
+
+/** Servertoken tegen spam: zonder token (of te snel na laden) neemt de server niets aan. */
+async function loadToken() {
+  try {
+    const res = await $fetch<{ token: string }>(apiUrl('/api/platform-aanmelding/token'))
+    formToken.value = res.token
+  }
+  catch {
+    formToken.value = ''
+  }
+}
 
 onMounted(() => {
-  startedAt = Date.now()
+  loadToken()
+  // Token verloopt na 2 uur; ververs elk uur zolang de pagina open staat.
+  tokenTimer = setInterval(loadToken, 60 * 60 * 1000)
+})
+
+onBeforeUnmount(() => {
+  if (tokenTimer)
+    clearInterval(tokenTimer)
 })
 
 function apiUrl(path: string): string {
@@ -214,14 +233,16 @@ async function onSubmit() {
   }
 
   pending.value = true
+  if (!formToken.value)
+    await loadToken()
   try {
     await $fetch(apiUrl('/api/platform-aanmelding'), {
       method: 'POST',
       body: {
         ...form,
         locale: locale.value === 'en' ? 'en' : 'nl',
-        bedrijf_fax: honeypot.value,
-        elapsed_ms: startedAt ? Date.now() - startedAt : null,
+        referentie_code: honeypot.value,
+        form_token: formToken.value,
       },
     })
     sent.value = true
@@ -231,7 +252,12 @@ async function onSubmit() {
     const err = e as { status?: number; statusCode?: number; data?: { errors?: Record<string, string[]> } }
     const status = err?.statusCode ?? err?.status
     const serverErrors = err?.data?.errors
-    if (status === 422 && serverErrors) {
+    if (status === 422 && serverErrors?.form_token) {
+      // Verlopen of ontbrekend token: nieuw token halen en de bezoeker opnieuw laten versturen.
+      await loadToken()
+      generalError.value = t('apply.errors.expired')
+    }
+    else if (status === 422 && serverErrors) {
       for (const key of Object.keys(serverErrors) as FieldKey[]) {
         errors[key] = key === 'website_url' || key === 'safety_url'
           ? t('apply.errors.url')

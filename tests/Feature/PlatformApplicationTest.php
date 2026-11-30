@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Mail\PlatformApplicationReceived;
 use App\Models\PlatformApplication;
+use App\Support\FormToken;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
@@ -25,9 +27,19 @@ class PlatformApplicationTest extends TestCase
             'message' => 'Graag opnemen in de FAQ.',
             'consent' => true,
             'locale' => 'nl',
-            'bedrijf_fax' => '',
-            'elapsed_ms' => 15000,
+            'referentie_code' => '',
+            'form_token' => $this->tokenAged(10),
         ], $overrides);
+    }
+
+    /** Token zoals de server het uitgeeft, maar met een tijdstip van $seconds geleden. */
+    private function tokenAged(int $seconds): string
+    {
+        return Crypt::encryptString(json_encode([
+            'f' => 'platform-aanmelding',
+            't' => time() - $seconds,
+            'n' => bin2hex(random_bytes(8)),
+        ]));
     }
 
     public function test_valid_application_is_stored_and_mailed(): void
@@ -53,7 +65,7 @@ class PlatformApplicationTest extends TestCase
     {
         Mail::fake();
 
-        $this->postJson('/api/platform-aanmelding', $this->validPayload(['bedrijf_fax' => 'spam']))
+        $this->postJson('/api/platform-aanmelding', $this->validPayload(['referentie_code' => 'spam']))
             ->assertCreated();
 
         $this->assertSame(0, PlatformApplication::count());
@@ -64,7 +76,7 @@ class PlatformApplicationTest extends TestCase
     {
         Mail::fake();
 
-        $this->postJson('/api/platform-aanmelding', $this->validPayload(['elapsed_ms' => 800]))
+        $this->postJson('/api/platform-aanmelding', $this->validPayload(['form_token' => $this->tokenAged(0)]))
             ->assertCreated();
 
         $this->assertSame(0, PlatformApplication::count());
@@ -99,5 +111,39 @@ class PlatformApplicationTest extends TestCase
 
         $this->assertStringContainsString('Platform: Huurwoningen.nl', $text);
         $this->assertStringContainsString('(niet ingevuld)', $text);
+    }
+
+    public function test_token_endpoint_returns_usable_token(): void
+    {
+        $token = $this->getJson('/api/platform-aanmelding/token')->assertOk()->json('token');
+
+        $this->assertSame(FormToken::TOO_FAST, (new FormToken())->check($token, 'platform-aanmelding'));
+        $this->assertSame(FormToken::INVALID, (new FormToken())->check($token, 'ander-formulier'));
+    }
+
+    public function test_missing_or_forged_token_is_rejected(): void
+    {
+        Mail::fake();
+
+        foreach ([null, 'nep-token', $this->tokenAged(3 * 3600)] as $token) {
+            $this->postJson('/api/platform-aanmelding', $this->validPayload(['form_token' => $token]))
+                ->assertUnprocessable()
+                ->assertJsonValidationErrors(['form_token']);
+        }
+
+        $this->assertSame(0, PlatformApplication::count());
+        Mail::assertNothingSent();
+    }
+
+    public function test_reused_token_is_silently_ignored(): void
+    {
+        Mail::fake();
+        $token = $this->tokenAged(10);
+
+        $this->postJson('/api/platform-aanmelding', $this->validPayload(['form_token' => $token]))->assertCreated();
+        $this->postJson('/api/platform-aanmelding', $this->validPayload(['form_token' => $token]))->assertCreated();
+
+        $this->assertSame(1, PlatformApplication::count());
+        Mail::assertSentCount(1);
     }
 }

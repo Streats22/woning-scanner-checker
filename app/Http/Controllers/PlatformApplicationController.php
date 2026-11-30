@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\PlatformApplicationRequest;
 use App\Mail\PlatformApplicationReceived;
 use App\Models\PlatformApplication;
+use App\Support\FormToken;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -16,19 +17,38 @@ use Throwable;
  */
 class PlatformApplicationController extends Controller
 {
-    /** Sneller dan dit ingevuld = vrijwel zeker een bot. */
-    private const MIN_FILL_MS = 3000;
+    private const FORM = 'platform-aanmelding';
+
+    /** Geeft een vers formuliertoken; de pagina haalt dit op bij het laden. */
+    public function token(): JsonResponse
+    {
+        return response()
+            ->json(['token' => FormToken::issue(self::FORM)])
+            ->header('Cache-Control', 'no-store');
+    }
 
     public function store(PlatformApplicationRequest $request): JsonResponse
     {
         $data = $request->validated();
 
-        // Spam: honeypot gevuld of te snel verstuurd. Doe alsof het gelukt is, zodat bots niets leren.
-        $tooFast = isset($data['elapsed_ms']) && (int) $data['elapsed_ms'] < self::MIN_FILL_MS;
-        if (filled($data['bedrijf_fax'] ?? null) || $tooFast) {
-            Log::info('platform-aanmelding genegeerd als spam', ['honeypot' => filled($data['bedrijf_fax'] ?? null), 'too_fast' => $tooFast]);
+        // Honeypot gevuld of te snel/dubbel verstuurd: doe alsof het gelukt is, zodat bots niets leren.
+        $honeypot = filled($data['referentie_code'] ?? null);
+        $tokenState = (new FormToken())->check($data['form_token'] ?? null, self::FORM);
+
+        if ($honeypot || in_array($tokenState, [FormToken::TOO_FAST, FormToken::REUSED], true)) {
+            Log::info('platform-aanmelding genegeerd als spam', ['honeypot' => $honeypot, 'token' => $tokenState]);
 
             return response()->json(['ok' => true], 201);
+        }
+
+        // Geen of ongeldig/verlopen token: echte bezoekers krijgen een nieuw token en versturen opnieuw.
+        if ($tokenState !== FormToken::OK) {
+            Log::info('platform-aanmelding geweigerd: token', ['token' => $tokenState]);
+
+            return response()->json([
+                'message' => 'Formulier verlopen.',
+                'errors' => ['form_token' => [$tokenState]],
+            ], 422);
         }
 
         $application = PlatformApplication::create([
