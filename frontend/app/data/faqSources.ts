@@ -106,7 +106,7 @@ export const faqSources: FaqSource[] = [
   {
     title: 'Rijksoverheid: huren in Nederland (overzicht)',
     titleEn: 'Dutch government: renting in the Netherlands',
-    url: 'https://www.rijksoverheid.nl/onderwerpen/huurwoning',
+    url: 'https://www.rijksoverheid.nl/onderwerpen/woning-huren',
   },
   {
     title: 'Your Europe (EU): consumentenrechten',
