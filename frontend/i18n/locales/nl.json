@@ -333,7 +333,8 @@
     "a13": "Doe aangifte bij de politie (online of op het bureau) en meld het bij de Fraudehelpdesk. Bel ook meteen je bank als je al betaald hebt, en meld de advertentie bij het platform waar je hem vond. Heb je een kopie van je ID gestuurd, meld dat dan bij het Centraal Meldpunt Identiteitsfraude.",
     "q14": "Wat zeggen huurplatforms zelf over veilig zoeken?",
     "a14": "Grote platforms zoals Pararius en Huurwoningen.nl hebben een eigen pagina met tips; de links staan hieronder. Huurwoningen.nl schrijft bijvoorbeeld dat het zelf geen woningen verhuurt en je dus nooit om borg, huur of een andere betaling voor een woning vraagt. Ook vragen ze nooit via een privébericht, e-mail, sms of WhatsApp om geld, je wachtwoord of je betaalgegevens. Volgens hun pagina bekijkt hun team advertenties van particuliere verhuurders voordat die online gaan, maar ze zeggen er zelf bij dat geen controle elke oplichter tegenhoudt. Hun tips sluiten aan op de onze: betaal pas borg na een bezichtiging en een getekend huurcontract, gebruik geen anonieme betaalwijzen zoals Western Union of MoneyGram, en geef pas een kopie van je ID als je het contract tekent. Klopt een advertentie niet, meld hem dan bij het platform. Let ook op nepaccounts op social media die de naam van een platform gebruiken: op de site van het platform staat welke kanalen echt van hen zijn.",
-    "platformLinksLabel": "Veiligheidspagina’s van platforms"
+    "platformLinksLabel": "Veiligheidspagina’s van platforms",
+    "platformDescBy": "Tekst van {name}"
   },
   "footer": {
     "navAria": "Analyse en veelgestelde vragen",
