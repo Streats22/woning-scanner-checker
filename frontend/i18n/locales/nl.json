@@ -397,5 +397,55 @@
     "breadcrumbAria": "Kruimelpad",
     "keywords": "oplichting woning, oplichting huurwoning herkennen, scam woning, pas op scam woning, nep huurwoning, nep huuradvertentie, woningadvertentie betrouwbaar, huuradvertentie checken, huurfraude herkennen, kamer oplichting",
     "faqLink": "Lees ook de gids: oplichting met huurwoningen herkennen"
+  },
+  "apply": {
+    "metaTitle": "Huurplatform aanmelden voor de tips over veilig huren | De Huur Radar",
+    "metaDescription": "Heb je een huurplatform of verhuurbedrijf met een pagina over veilig zoeken? Meld je aan om met bronvermelding genoemd te worden in de FAQ of bij de huursites van De Huur Radar.",
+    "back": "Terug naar huursites",
+    "title": "Je huurplatform aanmelden",
+    "intro": "Werk je bij een huurplatform of verhuurbedrijf en heb je een pagina met tips om veilig te zoeken? Meld je hier aan. We bekijken elke aanmelding zelf en noemen alleen platforms die woningzoekers echt verder helpen.",
+    "groupPlatform": "Over het platform",
+    "groupContact": "Contactpersoon",
+    "optional": "(optioneel)",
+    "fields": {
+      "platform_name": "Naam van het platform of bedrijf",
+      "website_url": "Website",
+      "safety_url": "Link naar je pagina over veilig zoeken",
+      "description": "Korte beschrijving",
+      "contact_name": "Je naam",
+      "contact_role": "Functie",
+      "contact_email": "E-mailadres",
+      "message": "Toelichting of vraag"
+    },
+    "hints": {
+      "safety_url": "Bijvoorbeeld een pagina met tips tegen oplichting of nepadvertenties. Hier verwijzen we naar als bron.",
+      "description": "Twee of drie zinnen die we mogen gebruiken: wat het platform doet, voor wie, en wat het betrouwbaar maakt."
+    },
+    "consent": "Ik ga ermee akkoord dat De Huur Radar deze gegevens gebruikt om mijn aanmelding te beoordelen en contact met mij op te nemen.",
+    "privacy": "We gebruiken je gegevens alleen voor deze aanmelding en delen ze niet met anderen. Wil je dat we ze verwijderen? Mail dan naar info{'@'}streatsdesign.nl.",
+    "submit": "Aanmelding versturen",
+    "submitting": "Bezig met versturen…",
+    "successTitle": "Bedankt, je aanmelding is binnen",
+    "successText": "We bekijken je platform en de informatie die je stuurde. Binnen een paar werkdagen hoor je van ons per mail. Er komt niets online voordat we het met je hebben afgestemd.",
+    "successBack": "Naar de huursites",
+    "howTitle": "Zo werkt het",
+    "howStep1": "Je stuurt een korte beschrijving en de link naar je pagina over veilig zoeken.",
+    "howStep2": "We kijken zelf naar de site en de informatie. Opname is gratis en gaat nooit automatisch.",
+    "howStep3": "Zijn we akkoord, dan noemen we je platform met bronvermelding in de FAQ of bij de huursites. Je hoort het van ons voor het online staat.",
+    "questions": "Vragen? Mail naar",
+    "errors": {
+      "required": "Vul dit veld in.",
+      "url": "Vul een volledige link in die begint met https://",
+      "email": "Vul een geldig e-mailadres in.",
+      "description": "Schrijf minstens een paar woorden (20 tekens of meer).",
+      "consent": "Vink dit aan, anders kunnen we je aanmelding niet in behandeling nemen.",
+      "invalid": "Controleer dit veld.",
+      "tooMany": "Je hebt net al een paar keer verstuurd. Probeer het over tien minuten opnieuw.",
+      "generic": "Versturen lukte niet. Probeer het later opnieuw of mail ons op info{'@'}streatsdesign.nl.",
+      "expired": "Het formulier stond te lang open. Klik nog een keer op versturen."
+    },
+    "ctaText": "Werk je bij een huurplatform met tips over veilig zoeken?",
+    "ctaLink": "Meld je platform aan",
+    "footerLink": "Platform aanmelden"
   }
 }

@@ -217,6 +217,7 @@ export default defineNuxtConfig({
       '/check': { headers: { 'cache-control': 'private, no-cache, must-revalidate' } },
       '/faq': { headers: { 'cache-control': 'private, no-cache, must-revalidate' } },
       '/oplichting-woning-herkennen': { headers: { 'cache-control': 'private, no-cache, must-revalidate' } },
+      '/aanmelden-huurplatform': { headers: { 'cache-control': 'private, no-cache, must-revalidate' } },
       /** Voorkomt dat een tussen-cache oude sw.js vasthoudt — mobiel krijgt updates sneller door. */
       '/sw.js': { headers: { 'cache-control': 'no-store, must-revalidate' } },
       '/registerSW.js': { headers: { 'cache-control': 'no-store, must-revalidate' } },

@@ -89,6 +89,11 @@
 
         <p class="sites-disclaimer">{{ t('sites.disclaimer') }}</p>
 
+        <p class="sites-apply">
+          {{ t('apply.ctaText') }}
+          <NuxtLink class="sites-apply__link" :to="localePath('/aanmelden-huurplatform')">{{ t('apply.ctaLink') }} →</NuxtLink>
+        </p>
+
         <div v-reveal class="sites-cta">
           <NuxtLink class="wsc-btn wsc-btn--action" :to="localePath('/check')">{{ t('sites.ctaCheck') }}</NuxtLink>
           <NuxtLink class="sites-cta__faq" :to="localePath('/faq')">{{ t('sites.ctaFaq') }}</NuxtLink>
@@ -443,6 +448,18 @@ html.dark .sites-chip--on:hover {
   font-size: 0.9rem;
   line-height: 1.55;
   color: var(--text-tertiary);
+}
+
+.sites-apply {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.sites-apply__link {
+  font-weight: 700;
+  color: var(--accent);
 }
 
 .sites-cta {

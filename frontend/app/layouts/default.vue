@@ -343,6 +343,7 @@
             <NuxtLink class="footer__nav-link" :to="localePath('/huursites')">{{ t('header.sites') }}</NuxtLink>
             <NuxtLink class="footer__nav-link" :to="localePath('/oplichting-woning-herkennen')">{{ t('header.guide') }}</NuxtLink>
             <NuxtLink class="footer__nav-link" :to="localePath('/faq')">{{ t('header.faq') }}</NuxtLink>
+            <NuxtLink class="footer__nav-link" :to="localePath('/aanmelden-huurplatform')">{{ t('apply.footerLink') }}</NuxtLink>
             <button type="button" class="footer__nav-link footer__cookie" @click="openCookieSettings">
               {{ t('cookies.openSettings') }}
             </button>
