@@ -17,3 +17,6 @@ Route::get('/report/{idOrSlug}/pdf', [ListingController::class, 'reportPdf'])
 Route::get('/report/{idOrSlug}', [ListingController::class, 'showReport'])
     ->where('idOrSlug', '[A-Za-z0-9\-\.]+')
     ->name('report.show');
+
+// Health voor Streats HQ: alleen met de juiste X-Health-Token, anders 404 (CockpitHealthController).
+Route::get('/health', \App\Http\Controllers\CockpitHealthController::class)->middleware('throttle:30,1')->name('cockpit.health');
