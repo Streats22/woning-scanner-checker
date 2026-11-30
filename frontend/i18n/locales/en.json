@@ -330,7 +330,10 @@
     "q12": "How do I recognise a fake rental or housing scam?",
     "a12": "The signs that come up most often are rent far below normal, a landlord who is abroad or cannot show the home, contact only via WhatsApp or email, pressure (“pay today”), paying for a viewing, a foreign bank account and photos that also appear in other listings. If you see several at once, do not pay.",
     "q13": "Where do I report a rental scam?",
-    "a13": "File a report with the police (online or at a station) and report it to the Fraudehelpdesk. Call your bank straight away if you already paid, and report the listing to the platform where you found it. If you sent a copy of your ID, report that to the Centraal Meldpunt Identiteitsfraude."
+    "a13": "File a report with the police (online or at a station) and report it to the Fraudehelpdesk. Call your bank straight away if you already paid, and report the listing to the platform where you found it. If you sent a copy of your ID, report that to the Centraal Meldpunt Identiteitsfraude.",
+    "q14": "What do rental platforms themselves say about searching safely?",
+    "a14": "Large platforms such as Pararius and Huurwoningen.nl have their own page with tips; the links are below. Huurwoningen.nl, for example, says it does not rent out homes itself, so it will never ask you for a deposit, rent or any other payment for a home. It also never asks for money, your password or your payment details through a private message, email, text or WhatsApp. According to their page, their team reviews listings from private landlords before they go live, though they point out that no check stops every scammer. Their advice matches ours: only pay a deposit after a viewing and a signed rental contract, avoid anonymous payment methods such as Western Union or MoneyGram, and only share a copy of your ID when you sign the contract. If a listing looks wrong, report it to the platform. Also watch out for fake social media accounts using a platform's name: the platform's own website lists which channels are really theirs.",
+    "platformLinksLabel": "Platform safety pages"
   },
   "footer": {
     "navAria": "Analysis and FAQ",
