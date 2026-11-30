@@ -11,3 +11,7 @@ Route::get('/cockpit-health', \App\Http\Controllers\CockpitHealthController::cla
 
 Route::post('/analyze', [ListingController::class, 'analyze'])
     ->middleware((string)config('listing.analyze_throttle'));
+
+// Aanmeldformulier voor verhuurplatforms; max 5 per 10 minuten per IP.
+Route::post('/platform-aanmelding', [\App\Http\Controllers\PlatformApplicationController::class, 'store'])
+    ->middleware('throttle:5,10');

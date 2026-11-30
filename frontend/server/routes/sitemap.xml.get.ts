@@ -35,6 +35,7 @@ export default defineEventHandler((event) => {
     { loc: `${base}/huursites`, changefreq: 'monthly', priority: '0.9' },
     { loc: `${base}/oplichting-woning-herkennen`, changefreq: 'monthly', priority: '0.9' },
     { loc: `${base}/faq`, changefreq: 'monthly', priority: '0.85' },
+    { loc: `${base}/aanmelden-huurplatform`, changefreq: 'yearly', priority: '0.4' },
   ]
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
