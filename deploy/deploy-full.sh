@@ -64,6 +64,18 @@ echo -e "${GREEN}============================================${NC}"
 
 cd "$SITE_ROOT"
 
+# Hash of the script as it is now (before git sync), see the re-exec after `git reset` below.
+_SELF_HASH="$(sha1sum "$SITE_ROOT/deploy/deploy-full.sh" 2>/dev/null | cut -d' ' -f1 || true)"
+
+# Files owned by another user (root/ploi from a manual `sudo composer/npm`) are copied into every
+# release and make Ploi's "Clear old deployments" fail with thousands of "Permission denied".
+_foreign="$(find "$SITE_ROOT" -xdev ! -user "$(id -u)" -print -quit 2>/dev/null || true)"
+if [[ -n "$_foreign" ]]; then
+  echo -e "${YELLOW}==> Warning: not owned by $(id -un): $_foreign${NC}" >&2
+  echo "    One-time over SSH (as a sudo user), then redeploy:" >&2
+  echo "      sudo chown -R $(id -un):$(id -gn) $HOME" >&2
+fi
+
 if [[ ! -f "artisan" ]]; then
   echo -e "${RED}Error: no artisan in $SITE_ROOT (not Laravel root?)${NC}" >&2
   exit 1
@@ -83,6 +95,15 @@ if [[ "${SKIP_GIT_PULL:-0}" != "1" ]]; then
   git fetch origin "$GIT_BRANCH"
   git checkout -B "$GIT_BRANCH" "origin/$GIT_BRANCH" --force
   git reset --hard "origin/$GIT_BRANCH"
+
+  # Ploi runs the copy of this script that was on disk *before* the sync above. If the sync
+  # changed it, restart with the new version so fixes to this script apply in this same deploy
+  # (otherwise an old copy, e.g. one with a plain `pm2 reload`, keeps running forever).
+  if [[ -z "${DEPLOY_REEXEC:-}" ]] && [[ -n "${_SELF_HASH:-}" ]] \
+    && [[ "$(sha1sum "$SITE_ROOT/deploy/deploy-full.sh" | cut -d' ' -f1)" != "$_SELF_HASH" ]]; then
+    echo -e "${YELLOW}→ deploy-full.sh changed with this sync: restart with the new version…${NC}"
+    exec env DEPLOY_REEXEC=1 SKIP_GIT_PULL=1 SITE_ROOT="$SITE_ROOT" bash "$SITE_ROOT/deploy/deploy-full.sh"
+  fi
 else
   echo -e "${YELLOW}→ SKIP_GIT_PULL=1 — git skipped${NC}"
 fi

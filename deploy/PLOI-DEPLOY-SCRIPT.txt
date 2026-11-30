@@ -1,0 +1,32 @@
+Ploi deploy script voor dehuurradar.nl (zero-downtime)
+======================================================
+
+Ploi > site > Deployment > Deploy script. Zet hier ALLEEN dit in:
+
+  cd {RELEASE}
+  git fetch origin master
+  git reset --hard origin/master
+  bash deploy/deploy-full.sh
+  {ZERO_DOWNTIME_DEPLOYMENT_HOOK}
+
+({RELEASE} en {ZERO_DOWNTIME_DEPLOYMENT_HOOK}: gebruik de variabelen die Ploi zelf in
+het standaard zero-downtime script toont, de namen kunnen per Ploi-versie verschillen.)
+
+Waarom de git-regels hier staan
+- Ploi kopieert de vorige release en maakt een lokale "old" commit. Zonder reset draait
+  Ploi een oude deploy-full.sh uit die kopie (bijv. met een kale `pm2 reload`), ook als
+  master al gefixt is. Gevolg: PM2 blijft naar een oude release wijzen -> 502 zodra Ploi
+  die oude map opruimt.
+- deploy-full.sh herstart zichzelf ook als de git-sync hem wijzigt, maar dat werkt pas
+  als de versie op de server die check al heeft. De reset hierboven garandeert dat.
+
+Zet GEEN pm2 restart / npm run build NA de zero-downtime hook
+- deploy-full.sh start PM2 al vanuit de nieuwe release (delete + start).
+- Een extra `pm2 restart` houdt het oude script-pad vast en `npm run build` erna doet dubbel werk.
+
+Eenmalig na een mislukte deploy (SSH als sudo-gebruiker)
+  sudo chown -R dehuurradar:dehuurradar /home/dehuurradar
+  sudo -u dehuurradar pm2 delete dehuurradar-nuxt
+  sudo -u dehuurradar pm2 start /home/dehuurradar/dehuurradar.nl/deploy/ecosystem.config.cjs --only dehuurradar-nuxt
+  sudo -u dehuurradar pm2 save
+  sudo -u dehuurradar pm2 show dehuurradar-nuxt | grep "script path"   # moet naar de nieuwste release wijzen
