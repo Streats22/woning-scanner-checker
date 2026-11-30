@@ -30,8 +30,8 @@ export const platformSafetyPages: PlatformSafetyPage[] = [
     url: 'https://www.huurwoningen.nl/content/veiligheid/',
     linkNl: 'Huurwoningen.nl: veilig huren',
     linkEn: 'Huurwoningen.nl: safe renting (Dutch)',
-    // Beschrijving volgt van Huurwoningen.nl zelf; hier invullen zodra die binnen is.
-    descriptionNl: '',
-    descriptionEn: '',
+    // Aangeleverd door Huurwoningen.nl (30-11-2026); als hun eigen omschrijving getoond.
+    descriptionNl: 'Huurwoningen.nl over zichzelf: “Huurwoningen.nl bestaat sinds 2010 en toont appartementen, huizen, studio’s en kamers van makelaars en particuliere verhuurders in heel Nederland. Elke advertentie wordt drie keer per dag gecontroleerd op beschikbaarheid. Op de pagina Veilig zoeken staan tips om oplichting en nepadvertenties te herkennen en te voorkomen.”',
+    descriptionEn: 'Huurwoningen.nl describes itself as follows: “Huurwoningen.nl has been around since 2010 and shows apartments, houses, studios and rooms from letting agents and private landlords across the Netherlands. Every listing is checked for availability three times a day. The Veilig zoeken (safe searching) page has tips to recognise and avoid scams and fake listings.”',
   },
 ]
