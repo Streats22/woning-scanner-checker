@@ -59,15 +59,17 @@
         <div v-for="region in visibleRegions" :key="region.id" class="sites-cat">
           <h2 v-reveal class="sites-cat__title">{{ t('sites.region.' + region.id) }}</h2>
           <ul class="sites-list">
-            <li v-for="(site, i) in region.items" :key="site.url" v-reveal="i % 3" class="sites-item wsc-lift">
+            <li v-for="(site, i) in region.items" :key="site.name" v-reveal="i % 3" class="sites-item wsc-lift">
               <div class="sites-item__head">
                 <span class="sites-item__mono" aria-hidden="true">{{ site.name.charAt(0) }}</span>
                 <a
+                  v-if="site.url"
                   class="sites-item__link"
                   :href="site.url"
                   target="_blank"
                   rel="noopener noreferrer"
                 >{{ site.name }}</a>
+                <span v-else class="sites-item__link sites-item__link--plain">{{ site.name }}</span>
                 <span
                   class="sites-cost"
                   :class="`sites-cost--${site.cost}`"
@@ -160,7 +162,7 @@ const itemListJsonLd = computed(() => {
       item: {
         '@type': 'WebSite',
         name: site.name,
-        url: site.url,
+        ...(site.url ? { url: site.url } : {}),
         description: locale.value === 'nl' ? site.noteNl : site.noteEn,
       },
     })),
@@ -395,6 +397,15 @@ html.dark .sites-chip--on:hover {
 .sites-item__link:hover {
   color: var(--accent);
   text-decoration: underline;
+}
+
+.sites-item__link--plain::after {
+  content: none;
+}
+
+.sites-item__link--plain:hover {
+  color: var(--text-primary);
+  text-decoration: none;
 }
 
 .sites-item__cities {
