@@ -4,7 +4,7 @@
     <h2 id="home-story-title" class="about-content__title font-display">{{ t('about.title') }}</h2>
     <p class="body-text about-content__mission">{{ t('about.missionBody') }}</p>
     <div class="story-grid">
-      <div v-reveal="0" class="story-card">
+      <div class="story-card">
         <h3 class="story-card__title font-display">{{ t('about.whyTitle') }}</h3>
         <p class="body-text story-card__lead">{{ t('about.whyLead') }}</p>
         <ul class="story-list">
@@ -13,7 +13,7 @@
           <li class="story-list__item">{{ t('about.whyPoint3') }}</li>
         </ul>
       </div>
-      <div v-reveal="1" class="story-card">
+      <div class="story-card">
         <h3 class="story-card__title font-display">{{ t('about.whatTitle') }}</h3>
         <ul class="story-list story-list--what">
           <li class="story-list__item">{{ t('about.whatPoint1') }}</li>
@@ -23,7 +23,7 @@
         </ul>
       </div>
     </div>
-    <div v-reveal class="story-how">
+    <div class="story-how">
       <h3 class="story-how__title font-display">{{ t('about.howShortTitle') }}</h3>
       <ol class="story-steps">
         <li class="story-steps__item">{{ t('about.howShortStep1') }}</li>
@@ -44,7 +44,7 @@ const { t } = useI18n()
   margin: 0 0 0.75rem;
   font-size: clamp(1.6rem, 3.5vw, 2.25rem);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   color: var(--text-primary);
 }

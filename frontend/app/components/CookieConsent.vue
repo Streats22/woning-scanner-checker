@@ -148,7 +148,7 @@ watch(showDialog, (open) => {
   margin: 0 0 0.35rem;
   font-size: 1.3rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 

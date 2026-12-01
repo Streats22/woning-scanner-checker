@@ -80,7 +80,7 @@ function goHome() {
 
   .wsc-error__mark :deep(.brand-mark__lines) {
     transform-origin: 20px 20px;
-    animation: wsc-error-sweep 3.2s linear infinite;
+    animation: wsc-error-sweep 3.2s linear 1;
   }
 }
 
@@ -102,7 +102,7 @@ function goHome() {
   font-size: clamp(4rem, 14vw, 6.5rem);
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.02em;
   color: var(--brand-soft);
 }
 
@@ -110,7 +110,7 @@ function goHome() {
   margin: 0.5rem 0 0.65rem;
   font-size: 1.6rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   color: var(--on-brand);
 }

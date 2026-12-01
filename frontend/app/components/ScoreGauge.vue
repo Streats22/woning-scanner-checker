@@ -125,7 +125,7 @@ const level = computed(() => {
   font-family: var(--font-display);
   font-size: 64px;
   font-weight: 800;
-  letter-spacing: -3px;
+  letter-spacing: -0.02em;
   fill: currentColor;
 }
 </style>

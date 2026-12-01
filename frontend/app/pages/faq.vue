@@ -27,7 +27,7 @@
                 v-for="(n, i) in faqQuestionIds"
                 :id="n === PLATFORM_QUESTION_ID ? PLATFORM_ANCHOR : undefined"
                 :key="n"
-                v-reveal="i % 4"
+               
                 v-smooth-details
                 class="faq-item"
                 role="listitem"
@@ -84,7 +84,7 @@
             </details>
           </div>
 
-          <aside v-reveal="1" class="contact-card" aria-labelledby="contact-title">
+          <aside class="contact-card" aria-labelledby="contact-title">
             <h2 id="contact-title" class="contact-card__title">{{ t('faq.contactTitle') }}</h2>
             <p class="contact-card__intro">{{ t('faq.contactIntro') }}</p>
             <a class="wsc-btn wsc-btn--action contact-card__mail" href="mailto:info@streatsdesign.nl">info@streatsdesign.nl</a>
@@ -421,7 +421,7 @@ useHead(() => ({
   margin: 0 0 0.5rem;
   font-size: 1.35rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--on-brand);
 }
 
