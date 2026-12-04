@@ -22,7 +22,7 @@
       </section>
 
       <div class="wsc-container guide-body">
-        <section v-reveal class="guide-answer" aria-labelledby="guide-answer-title">
+        <section class="guide-answer" aria-labelledby="guide-answer-title">
           <h2 id="guide-answer-title" class="guide-answer__title">{{ c.shortAnswerTitle }}</h2>
           <ol class="guide-answer__list">
             <li v-for="(line, i) in c.shortAnswer" :key="i">{{ line }}</li>
@@ -34,10 +34,10 @@
         </section>
 
         <section class="guide-section" aria-labelledby="guide-signals">
-          <h2 id="guide-signals" v-reveal class="guide-h2">{{ c.signalsTitle }}</h2>
+          <h2 id="guide-signals" class="guide-h2">{{ c.signalsTitle }}</h2>
           <p class="guide-intro">{{ c.signalsIntro }}</p>
           <ol class="guide-grid">
-            <li v-for="(item, i) in c.signals" :key="i" v-reveal="i % 3" class="guide-card">
+            <li v-for="(item, i) in c.signals" :key="i" class="guide-card">
               <span class="guide-card__num" aria-hidden="true">{{ i + 1 }}</span>
               <h3 class="guide-card__title">{{ item.title }}</h3>
               <p class="guide-card__body">{{ item.body }}</p>
@@ -46,10 +46,10 @@
         </section>
 
         <section class="guide-section" aria-labelledby="guide-steps">
-          <h2 id="guide-steps" v-reveal class="guide-h2">{{ c.stepsTitle }}</h2>
+          <h2 id="guide-steps" class="guide-h2">{{ c.stepsTitle }}</h2>
           <p class="guide-intro">{{ c.stepsIntro }}</p>
           <ol class="guide-steps">
-            <li v-for="(step, i) in c.steps" :key="i" v-reveal="i % 2" class="guide-step">
+            <li v-for="(step, i) in c.steps" :key="i" class="guide-step">
               <h3 class="guide-step__title">{{ step.title }}</h3>
               <p class="guide-step__body">{{ step.body }}</p>
               <NuxtLink v-if="i === 0" class="guide-step__link" :to="localePath('/check')">{{ c.ctaCheck }} →</NuxtLink>
@@ -59,17 +59,17 @@
         </section>
 
         <section class="guide-section" aria-labelledby="guide-types">
-          <h2 id="guide-types" v-reveal class="guide-h2">{{ c.typesTitle }}</h2>
+          <h2 id="guide-types" class="guide-h2">{{ c.typesTitle }}</h2>
           <p class="guide-intro">{{ c.typesIntro }}</p>
           <div class="guide-grid guide-grid--types">
-            <div v-for="(item, i) in c.types" :key="i" v-reveal="i % 3" class="guide-card guide-card--plain">
+            <div v-for="(item, i) in c.types" :key="i" class="guide-card guide-card--plain">
               <h3 class="guide-card__title">{{ item.title }}</h3>
               <p class="guide-card__body">{{ item.body }}</p>
             </div>
           </div>
         </section>
 
-        <section v-reveal class="guide-section guide-paid" aria-labelledby="guide-paid">
+        <section class="guide-section guide-paid" aria-labelledby="guide-paid">
           <h2 id="guide-paid" class="guide-h2">{{ c.paidTitle }}</h2>
           <p class="guide-intro">{{ c.paidIntro }}</p>
           <ol class="guide-paid__list">
@@ -78,9 +78,9 @@
         </section>
 
         <section class="guide-section" aria-labelledby="guide-faq">
-          <h2 id="guide-faq" v-reveal class="guide-h2">{{ c.faqTitle }}</h2>
+          <h2 id="guide-faq" class="guide-h2">{{ c.faqTitle }}</h2>
           <div class="guide-faq">
-            <details v-for="(item, i) in c.faq" :key="i" v-reveal="i % 4" class="guide-faq__item">
+            <details v-for="(item, i) in c.faq" :key="i" class="guide-faq__item">
               <summary class="guide-faq__q">
                 <h3 class="guide-faq__q-text">{{ item.q }}</h3>
               </summary>
@@ -99,7 +99,7 @@
           </ul>
         </section>
 
-        <section v-reveal class="guide-bottom">
+        <section class="guide-bottom">
           <h2 class="guide-bottom__title">{{ c.ctaBottomTitle }}</h2>
           <p class="guide-bottom__body">{{ c.ctaBottomBody }}</p>
           <div class="guide-bottom__actions">
@@ -273,7 +273,7 @@ useHead(() => ({
   margin: 0 0 0.6rem;
   font-size: clamp(1.45rem, 3.2vw, 2rem);
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
@@ -512,7 +512,7 @@ useHead(() => ({
   margin: 0 0 0.5rem;
   font-size: clamp(1.35rem, 3vw, 1.8rem);
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .guide-bottom__body {

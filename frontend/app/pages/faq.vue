@@ -25,8 +25,9 @@
             <div class="faq-list" role="list">
               <details
                 v-for="(n, i) in faqQuestionIds"
+                :id="n === PLATFORM_QUESTION_ID ? PLATFORM_ANCHOR : undefined"
                 :key="n"
-                v-reveal="i % 4"
+               
                 v-smooth-details
                 class="faq-item"
                 role="listitem"
@@ -39,17 +40,23 @@
                     class="faq-platforms"
                     :aria-label="t('faq.platformLinksLabel')"
                   >
-                    <li v-for="page in platformSafetyPages" :key="page.url" class="faq-platforms__item">
+                    <li
+                      v-for="page in platformSafetyPages"
+                      :id="page.id"
+                      :key="page.id"
+                      class="faq-platform"
+                    >
+                      <h3 class="faq-platform__name">{{ page.name }}</h3>
+                      <template v-if="locale === 'nl' ? page.descriptionNl : page.descriptionEn">
+                        <p class="faq-platform__desc">{{ locale === 'nl' ? page.descriptionNl : page.descriptionEn }}</p>
+                        <p class="faq-platform__by">{{ t('faq.platformDescBy', { name: page.name }) }}</p>
+                      </template>
                       <a
-                        class="faq-sources__link"
+                        class="faq-platform__link"
                         :href="page.url"
                         target="_blank"
                         rel="noopener noreferrer"
-                      >{{ locale === 'nl' ? page.linkNl : page.linkEn }}</a>
-                      <p
-                        v-if="locale === 'nl' ? page.descriptionNl : page.descriptionEn"
-                        class="faq-platforms__desc"
-                      >{{ locale === 'nl' ? page.descriptionNl : page.descriptionEn }}</p>
+                      >{{ locale === 'nl' ? page.linkNl : page.linkEn }} →</a>
                     </li>
                   </ul>
                 </div>
@@ -77,7 +84,7 @@
             </details>
           </div>
 
-          <aside v-reveal="1" class="contact-card" aria-labelledby="contact-title">
+          <aside class="contact-card" aria-labelledby="contact-title">
             <h2 id="contact-title" class="contact-card__title">{{ t('faq.contactTitle') }}</h2>
             <p class="contact-card__intro">{{ t('faq.contactIntro') }}</p>
             <a class="wsc-btn wsc-btn--action contact-card__mail" href="mailto:info@streatsdesign.nl">info@streatsdesign.nl</a>
@@ -100,6 +107,29 @@ const baseUrl = useWscSiteBase()
 
 /** 14 = tips van huurplatforms zelf, met links uit `platformSafetyPages`. */
 const PLATFORM_QUESTION_ID = 14
+const PLATFORM_ANCHOR = 'huurplatforms'
+
+/**
+ * Deeplinks zoals /faq#huurplatforms of /faq#huurwoningen-nl: klap de bijbehorende vraag
+ * open en scroll naar het doel. Zonder JS blijft het gewoon een anker.
+ */
+const route = useRoute()
+function openHashTarget() {
+  const id = decodeURIComponent(route.hash.replace(/^#/, ''))
+  if (!id)
+    return
+  const target = document.getElementById(id)
+  const details = target?.closest('details')
+  if (!target || !details)
+    return
+  details.open = true
+  requestAnimationFrame(() => {
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
+  })
+}
+onMounted(() => setTimeout(openHashTarget, 50))
+watch(() => route.hash, () => nextTick(openHashTarget))
 
 /** 11–14 eerst: sluiten aan op veelgezochte vragen (“woningadvertentie betrouwbaar”, “scam woning”). */
 const faqQuestionIds = [11, 12, 13, 14, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const
@@ -292,16 +322,47 @@ useHead(() => ({
 }
 
 .faq-platforms {
-  margin: 0.85rem 0 0;
+  margin: 1rem 0 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0.35rem;
+  gap: 0.75rem;
 }
 
-.faq-platforms__desc {
-  margin: 0.15rem 0 0;
-  font-size: 0.95rem;
+.faq-platform {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-page);
+  border: 1px solid var(--border-subtle);
+  scroll-margin-top: 6rem;
+}
+
+.faq-platform__name {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.faq-platform__desc {
+  margin: 0;
+}
+
+.faq-platform__by {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.faq-platform__link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-weight: 700;
+}
+
+#huurplatforms {
+  scroll-margin-top: 6rem;
 }
 
 .faq-sources-details {
@@ -360,7 +421,7 @@ useHead(() => ({
   margin: 0 0 0.5rem;
   font-size: 1.35rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--on-brand);
 }
 

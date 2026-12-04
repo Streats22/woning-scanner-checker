@@ -64,6 +64,18 @@ echo -e "${GREEN}============================================${NC}"
 
 cd "$SITE_ROOT"
 
+# Hash of the script as it is now (before git sync), see the re-exec after `git reset` below.
+_SELF_HASH="$(sha1sum "$SITE_ROOT/deploy/deploy-full.sh" 2>/dev/null | cut -d' ' -f1 || true)"
+
+# Files owned by another user (root/ploi from a manual `sudo composer/npm`) are copied into every
+# release and make Ploi's "Clear old deployments" fail with thousands of "Permission denied".
+_foreign="$(find "$SITE_ROOT" -xdev ! -user "$(id -u)" -print -quit 2>/dev/null || true)"
+if [[ -n "$_foreign" ]]; then
+  echo -e "${YELLOW}==> Warning: not owned by $(id -un): $_foreign${NC}" >&2
+  echo "    One-time over SSH (as a sudo user), then redeploy:" >&2
+  echo "      sudo chown -R $(id -un):$(id -gn) $HOME" >&2
+fi
+
 if [[ ! -f "artisan" ]]; then
   echo -e "${RED}Error: no artisan in $SITE_ROOT (not Laravel root?)${NC}" >&2
   exit 1
@@ -83,6 +95,15 @@ if [[ "${SKIP_GIT_PULL:-0}" != "1" ]]; then
   git fetch origin "$GIT_BRANCH"
   git checkout -B "$GIT_BRANCH" "origin/$GIT_BRANCH" --force
   git reset --hard "origin/$GIT_BRANCH"
+
+  # Ploi runs the copy of this script that was on disk *before* the sync above. If the sync
+  # changed it, restart with the new version so fixes to this script apply in this same deploy
+  # (otherwise an old copy, e.g. one with a plain `pm2 reload`, keeps running forever).
+  if [[ -z "${DEPLOY_REEXEC:-}" ]] && [[ -n "${_SELF_HASH:-}" ]] \
+    && [[ "$(sha1sum "$SITE_ROOT/deploy/deploy-full.sh" | cut -d' ' -f1)" != "$_SELF_HASH" ]]; then
+    echo -e "${YELLOW}→ deploy-full.sh changed with this sync: restart with the new version…${NC}"
+    exec env DEPLOY_REEXEC=1 SKIP_GIT_PULL=1 SITE_ROOT="$SITE_ROOT" bash "$SITE_ROOT/deploy/deploy-full.sh"
+  fi
 else
   echo -e "${YELLOW}→ SKIP_GIT_PULL=1 — git skipped${NC}"
 fi
@@ -271,29 +292,79 @@ if [[ ! -f "$FRONTEND/.output/server/index.mjs" ]]; then
   exit 1
 fi
 
+http_code() {
+  # curl prints 000 itself on connection errors; `|| true` avoids a doubled "000000".
+  curl -s -o /dev/null -m 5 -w "%{http_code}" "http://127.0.0.1:${NUXT_PORT}/" 2>/dev/null || true
+}
+
+# Health check with retries: Nitro needs a moment to bind the port.
+wait_healthy() {
+  local code="" i
+  for i in $(seq 1 15); do
+    code="$(http_code)"
+    if [[ "$code" =~ ^(200|301|302)$ ]]; then
+      echo -e "${GREEN}✓ Nuxt OK (HTTP $code)${NC}"
+      return 0
+    fi
+    sleep 2
+  done
+  echo -e "${RED}✗ Nuxt not healthy (last HTTP ${code:-none}) on 127.0.0.1:${NUXT_PORT}${NC}" >&2
+  return 1
+}
+
 RUNNING_SCRIPT="$(pm2_app_script)"
+# Release root of the running app: <release>/frontend/.output/server/index.mjs -> <release>
+PREV_RELEASE=""
+if [[ -n "$RUNNING_SCRIPT" ]]; then
+  PREV_RELEASE="$(dirname "$(dirname "$(dirname "$(dirname "$RUNNING_SCRIPT")")")")"
+fi
+
 if pm2_runs_this_release; then
   pm2 reload "$PM2_ECOSYSTEM" --only "$PM2_NAME" --update-env
-elif pm2 describe "$PM2_NAME" >/dev/null 2>&1; then
-  # pm2 reload keeps the old cwd/script, so a new release dir needs delete + start.
-  echo -e "${YELLOW}→ New release dir (was: ${RUNNING_SCRIPT:-?}): pm2 delete + start…${NC}"
-  pm2 delete "$PM2_NAME" || true
-  pm2 start "$PM2_ECOSYSTEM" --only "$PM2_NAME"
 else
-  echo -e "${YELLOW}→ First start: pm2 start…${NC}"
+  if pm2 describe "$PM2_NAME" >/dev/null 2>&1; then
+    # pm2 reload keeps the old cwd/script, so a new release dir needs delete + start.
+    echo -e "${YELLOW}→ New release dir (was: ${RUNNING_SCRIPT:-?}): pm2 delete + start…${NC}"
+    pm2 delete "$PM2_NAME" || true
+  else
+    echo -e "${YELLOW}→ First start: pm2 start…${NC}"
+  fi
+  # Port still answering after our delete = a PM2 of another Linux user (e.g. `ploi`) holds it.
+  # Starting ours would crash with EADDRINUSE while that one keeps serving an old release.
+  sleep 1
+  if [[ "$(http_code)" != "000" ]] && [[ -n "$(http_code)" ]]; then
+    echo -e "${RED}Error: port ${NUXT_PORT} is in use by a process outside this user's PM2 ($(id -un)).${NC}" >&2
+    echo "  Probably PM2 of another user (e.g. ploi). One-time over SSH:" >&2
+    echo "    sudo -u ploi pm2 delete $PM2_NAME && sudo -u ploi pm2 save" >&2
+    echo "  Always manage this app as $(id -un): sudo -iu $(id -un) pm2 …" >&2
+    if [[ -n "$PREV_RELEASE" ]] && [[ -f "$PREV_RELEASE/deploy/ecosystem.config.cjs" ]]; then
+      pm2 start "$PREV_RELEASE/deploy/ecosystem.config.cjs" --only "$PM2_NAME" || true
+    fi
+    exit 1
+  fi
   pm2 start "$PM2_ECOSYSTEM" --only "$PM2_NAME"
 fi
-pm2 save
 
 # --- health (local Nitro) ---
 echo -e "${YELLOW}→ Health check http://127.0.0.1:${NUXT_PORT}…${NC}"
-sleep 2
-code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:${NUXT_PORT}/" || echo "000")
-if [[ "$code" == "200" ]] || [[ "$code" == "301" ]] || [[ "$code" == "302" ]]; then
-  echo -e "${GREEN}✓ Nuxt OK (HTTP $code)${NC}"
-else
-  echo -e "${YELLOW}⚠ Unexpected HTTP $code — check PM2 logs: pm2 logs $PM2_NAME${NC}"
+if ! wait_healthy; then
+  pm2 logs "$PM2_NAME" --nostream --lines 30 2>/dev/null || true
+  # Roll back: run the previous release again and fail the deploy, so Ploi does not switch
+  # the symlink and the site keeps working on the old version.
+  if [[ -n "$PREV_RELEASE" ]] && [[ "$PREV_RELEASE" != "$SITE_ROOT" ]] \
+    && [[ -f "$PREV_RELEASE/deploy/ecosystem.config.cjs" ]] \
+    && [[ -f "$PREV_RELEASE/frontend/.output/server/index.mjs" ]]; then
+    echo -e "${YELLOW}→ Rollback: PM2 back to $PREV_RELEASE…${NC}" >&2
+    pm2 delete "$PM2_NAME" || true
+    pm2 start "$PREV_RELEASE/deploy/ecosystem.config.cjs" --only "$PM2_NAME" || true
+    pm2 save || true
+    wait_healthy || echo -e "${RED}Rollback is not healthy either: check pm2 logs $PM2_NAME${NC}" >&2
+  else
+    echo -e "${RED}No previous release to roll back to.${NC}" >&2
+  fi
+  exit 1
 fi
+pm2 save
 
 echo -e "${GREEN}============================================${NC}"
 echo -e "${GREEN}  Done — $(date -u '+%Y-%m-%dT%H:%M:%SZ')${NC}"

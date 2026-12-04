@@ -57,17 +57,19 @@
         <Transition name="sites-swap" mode="out-in">
         <div :key="activeRegion" class="sites-results">
         <div v-for="region in visibleRegions" :key="region.id" class="sites-cat">
-          <h2 v-reveal class="sites-cat__title">{{ t('sites.region.' + region.id) }}</h2>
+          <h2 class="sites-cat__title">{{ t('sites.region.' + region.id) }}</h2>
           <ul class="sites-list">
-            <li v-for="(site, i) in region.items" :key="site.url" v-reveal="i % 3" class="sites-item wsc-lift">
+            <li v-for="(site, i) in region.items" :key="site.name" class="sites-item wsc-lift">
               <div class="sites-item__head">
                 <span class="sites-item__mono" aria-hidden="true">{{ site.name.charAt(0) }}</span>
                 <a
+                  v-if="site.url"
                   class="sites-item__link"
                   :href="site.url"
                   target="_blank"
                   rel="noopener noreferrer"
                 >{{ site.name }}</a>
+                <span v-else class="sites-item__link sites-item__link--plain">{{ site.name }}</span>
                 <span
                   class="sites-cost"
                   :class="`sites-cost--${site.cost}`"
@@ -89,7 +91,12 @@
 
         <p class="sites-disclaimer">{{ t('sites.disclaimer') }}</p>
 
-        <div v-reveal class="sites-cta">
+        <p class="sites-apply">
+          {{ t('apply.ctaText') }}
+          <NuxtLink class="sites-apply__link" :to="localePath('/aanmelden-huurplatform')">{{ t('apply.ctaLink') }} →</NuxtLink>
+        </p>
+
+        <div class="sites-cta">
           <NuxtLink class="wsc-btn wsc-btn--action" :to="localePath('/check')">{{ t('sites.ctaCheck') }}</NuxtLink>
           <NuxtLink class="sites-cta__faq" :to="localePath('/faq')">{{ t('sites.ctaFaq') }}</NuxtLink>
         </div>
@@ -155,7 +162,7 @@ const itemListJsonLd = computed(() => {
       item: {
         '@type': 'WebSite',
         name: site.name,
-        url: site.url,
+        ...(site.url ? { url: site.url } : {}),
         description: locale.value === 'nl' ? site.noteNl : site.noteEn,
       },
     })),
@@ -232,7 +239,7 @@ useHead(() => ({
   }
 
   .sites-chip--on {
-    animation: sites-chip-on 0.35s var(--ease-spring);
+    animation: sites-chip-on 0.35s var(--ease-out);
   }
 }
 
@@ -323,7 +330,7 @@ html.dark .sites-chip--on:hover {
   margin: 0 0 0.85rem;
   font-size: 1.35rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
@@ -380,7 +387,7 @@ html.dark .sites-chip--on:hover {
   display: inline-block;
   color: var(--accent);
   font-weight: 700;
-  transition: transform var(--duration-normal) var(--ease-spring);
+  transition: transform var(--duration-normal) var(--ease-out);
 }
 
 .sites-item:hover .sites-item__link::after {
@@ -390,6 +397,15 @@ html.dark .sites-chip--on:hover {
 .sites-item__link:hover {
   color: var(--accent);
   text-decoration: underline;
+}
+
+.sites-item__link--plain::after {
+  content: none;
+}
+
+.sites-item__link--plain:hover {
+  color: var(--text-primary);
+  text-decoration: none;
 }
 
 .sites-item__cities {
@@ -443,6 +459,18 @@ html.dark .sites-chip--on:hover {
   font-size: 0.9rem;
   line-height: 1.55;
   color: var(--text-tertiary);
+}
+
+.sites-apply {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.sites-apply__link {
+  font-weight: 700;
+  color: var(--accent);
 }
 
 .sites-cta {

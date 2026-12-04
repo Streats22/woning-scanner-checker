@@ -115,8 +115,9 @@ export const blogPosts: BlogPost[] = [
         { type: 'h2', text: 'Ben je een huurplatform?' },
         {
           type: 'p',
-          text: 'Wil je dat wij jullie veiligheidsadvies goed weergeven, of wil je een korte beschrijving van jullie aanpak aanleveren? Mail naar info@streatsdesign.nl. We plaatsen alleen wat jullie zelf aanleveren of publiceren, met een link naar jullie eigen pagina.',
+          text: 'Wil je dat wij jullie veiligheidsadvies goed weergeven, of wil je een korte beschrijving van jullie aanpak aanleveren? Meld je platform aan via het formulier. We plaatsen alleen wat jullie zelf aanleveren of publiceren, met een link naar jullie eigen pagina.',
         },
+        { type: 'cta', text: 'Meld je platform aan', to: '/aanmelden-huurplatform' },
       ],
     },
     en: {
@@ -183,8 +184,9 @@ export const blogPosts: BlogPost[] = [
         { type: 'h2', text: 'Are you a rental platform?' },
         {
           type: 'p',
-          text: 'Want us to show your safety advice correctly, or send a short description of your approach? Email info@streatsdesign.nl. We only publish what you provide or publish yourself, with a link to your own page.',
+          text: 'Want us to show your safety advice correctly, or send a short description of your approach? Register your platform with the form. We only publish what you provide or publish yourself, with a link to your own page.',
         },
+        { type: 'cta', text: 'Register your platform', to: '/aanmelden-huurplatform' },
       ],
     },
     sources: [

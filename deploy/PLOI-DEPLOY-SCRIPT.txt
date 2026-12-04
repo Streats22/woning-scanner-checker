@@ -1,0 +1,32 @@
+Ploi deploy script voor dehuurradar.nl (zero-downtime)
+======================================================
+
+Ploi > site > Deployment > Deploy script. De commando's draaien al in de nieuwe
+release-map ("Execute commands in deployment directory"), dus geen cd nodig.
+Vervang ALLES door deze 4 regels (laat alleen een regel staan die Ploi zelf
+verplicht toevoegt, zoals een zero-downtime hook-variabele):
+
+  set -e
+  git fetch origin master
+  git reset --hard origin/master
+  bash deploy/deploy-full.sh
+
+Waarom
+- Ploi kopieert de vorige release en maakt een lokale "old" commit. Zonder reset blijft
+  een oude deploy-full.sh draaien (git pull + kale `pm2 reload`), ook als master gefixt is.
+  Dan blijft PM2 op een oude release staan en geeft de site 502 zodra Ploi die opruimt.
+- deploy-full.sh doet bij elke nieuwe release `pm2 delete` + `pm2 start` uit die release,
+  wacht tot Nuxt antwoordt (max ±30 s) en zet anders PM2 terug op de vorige release en
+  laat de deploy falen.
+- Zet GEEN `pm2 restart` of `npm run build` meer na het script.
+
+PM2 altijd als de site-gebruiker
+- Ploi deployt als `dehuurradar` (PM2_HOME=/home/dehuurradar/.pm2). Wie via SSH als
+  `ploi` `pm2 start` doet, start een TWEEDE PM2 (/home/ploi/.pm2) die poort 3000 bezet.
+- Altijd zo: sudo -iu dehuurradar pm2 <commando>
+
+Eenmalig herstel (SSH als ploi)
+  pm2 delete dehuurradar-nuxt; pm2 save --force
+  sudo chown -R dehuurradar:dehuurradar /home/dehuurradar
+  sudo -iu dehuurradar bash -c 'cd ~/dehuurradar.nl && (pm2 delete dehuurradar-nuxt || true) && pm2 start deploy/ecosystem.config.cjs --only dehuurradar-nuxt && pm2 save'
+  sudo -iu dehuurradar pm2 startup   # voer de sudo-regel uit die dit print (herstart na reboot)

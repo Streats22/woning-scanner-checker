@@ -48,6 +48,7 @@ export default defineEventHandler((event) => {
       priority: '0.75',
       lastmod: p.modified,
     })),
+    { loc: `${base}/aanmelden-huurplatform`, changefreq: 'yearly', priority: '0.4' },
   ]
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

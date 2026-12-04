@@ -20,7 +20,7 @@
       <div class="wsc-container blog-body">
         <p v-if="!posts.length" class="blog-empty">{{ t('blog.empty') }}</p>
         <ol v-else class="blog-list">
-          <li v-for="(post, i) in posts" :key="post.slug" v-reveal="i % 3" class="blog-card">
+          <li v-for="post in posts" :key="post.slug" class="blog-card wsc-lift">
             <NuxtLink class="blog-card__link" :to="localePath(`${BLOG_PATH}/${post.slug}`)">
               <p class="blog-card__meta">
                 <span class="blog-card__tag">{{ post.c.tag }}</span>
@@ -147,7 +147,6 @@ useHead(() => ({
 .blog-card {
   border-radius: var(--radius-lg);
   background: var(--surface-elevated);
-  transition: box-shadow var(--duration-fast) var(--ease-out), translate var(--duration-fast) var(--ease-out);
 }
 
 .blog-card__link {
@@ -200,12 +199,5 @@ useHead(() => ({
 .blog-card__more {
   font-weight: 700;
   color: var(--brand);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .blog-card:hover {
-    translate: 0 -2px;
-    box-shadow: inset 0 0 0 1.5px var(--border-subtle);
-  }
 }
 </style>

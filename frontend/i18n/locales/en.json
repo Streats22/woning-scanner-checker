@@ -1,7 +1,7 @@
 {
   "meta": {
     "homeTitle": "Is this rental listing legit? Free rental scam check | De Huur Radar",
-    "homeDescription": "Not sure whether a rental listing in the Netherlands is real? Paste the link or text and see straight away if it could be a scam: a 0–100 risk score with reasons. Free, no account.",
+    "homeDescription": "Is this Dutch rental listing real? Paste the link or text and see if it could be a scam: a 0–100 risk score with reasons. Free, no account.",
     "title": "De Huur Radar | Spot rental scams with a free rental fraud check",
     "description": "Rent safely in the Netherlands: check a rental home or room for huur scam before you pay. Risk score 0–100, city benchmark, trusted rental websites and clear signals. No account.",
     "keywords": "rental scam Netherlands, fake rental listing, rental fraud, housing scam, check rental listing, room scam, huur scam, oplichting woning",
@@ -62,7 +62,7 @@
   },
   "check": {
     "metaTitle": "Check a rental listing for scams and fraud | De Huur Radar",
-    "metaDescription": "Free rental scam check: paste a rental home or room listing (URL or text) and get an instant risk score 0–100 with reasons. City benchmark, WhatsApp/upfront payment/wire transfer signals, OCR on screenshots. Rent safely without an account.",
+    "metaDescription": "Free rental scam check: paste a listing (URL or text) and get a 0–100 risk score with reasons and signs of rental fraud. No account needed.",
     "pageTitle": "Analyze a listing",
     "pageLead": "Paste the text or link for a room, studio or whole flat. You get a risk score and see which signals count towards it.",
     "backHome": "Back to home"
@@ -261,7 +261,7 @@
   },
   "sites": {
     "metaTitle": "Trusted Dutch rental websites: free and freemium | De Huur Radar",
-    "metaDescription": "Curated list of well-known, trusted NL rental websites for renting a home, studio, or student room. Each one clearly labelled free, freemium, or paid, with examples for social housing and expats. No ads, no account.",
+    "metaDescription": "Trusted Dutch rental websites for renting a home, studio or student room, each labelled free, freemium or paid. No ads, no account.",
     "title": "Trusted rental websites by region in the Netherlands",
     "intro": "A short selection of well-known Dutch platforms for renting a home or room, grouped by region. Most sites cover the whole country; social housing typically goes through a regional housing portal. For each site we mark whether it is free for the searcher, freemium (browse for free, paid to message), or paid. Before you transfer money, run any listing you find through our rental scam check.",
     "disclaimer": "This list is not advice or an endorsement. Pricing, listings and regional coverage change quickly, so check the current terms on the website itself. Our tip: pick a free platform and run the listing through our scam check first.",
@@ -334,7 +334,8 @@
     "a13": "File a report with the police (online or at a station) and report it to the Fraudehelpdesk. Call your bank straight away if you already paid, and report the listing to the platform where you found it. If you sent a copy of your ID, report that to the Centraal Meldpunt Identiteitsfraude.",
     "q14": "What do rental platforms themselves say about searching safely?",
     "a14": "Large platforms such as Pararius and Huurwoningen.nl have their own page with tips; the links are below. Huurwoningen.nl, for example, says it does not rent out homes itself, so it will never ask you for a deposit, rent or any other payment for a home. It also never asks for money, your password or your payment details through a private message, email, text or WhatsApp. According to their page, their team reviews listings from private landlords before they go live, though they point out that no check stops every scammer. Their advice matches ours: only pay a deposit after a viewing and a signed rental contract, avoid anonymous payment methods such as Western Union or MoneyGram, and only share a copy of your ID when you sign the contract. If a listing looks wrong, report it to the platform. Also watch out for fake social media accounts using a platform's name: the platform's own website lists which channels are really theirs.",
-    "platformLinksLabel": "Platform safety pages"
+    "platformLinksLabel": "Platform safety pages",
+    "platformDescBy": "Text by {name}"
   },
   "footer": {
     "navAria": "Analysis and FAQ",
@@ -418,5 +419,55 @@
     "empty": "No posts yet.",
     "notFound": "This blog post does not exist (anymore).",
     "keywords": "rental fraud blog, safe renting Netherlands, rental platform tips, rental scam, Pararius fraud, Huurwoningen.nl safety"
+  },
+  "apply": {
+    "metaTitle": "Submit your rental platform for our safe renting tips | De Huur Radar",
+    "metaDescription": "Run a rental platform or letting company with a page about searching safely? Apply to be listed, with a source link, in our FAQ or rental sites.",
+    "back": "Back to rental sites",
+    "title": "Submit your rental platform",
+    "intro": "Do you work at a rental platform or letting company with a page about searching safely? Apply here. We review every submission ourselves and only mention platforms that genuinely help people looking for a home.",
+    "groupPlatform": "About the platform",
+    "groupContact": "Contact person",
+    "optional": "(optional)",
+    "fields": {
+      "platform_name": "Platform or company name",
+      "website_url": "Website",
+      "safety_url": "Link to your page about searching safely",
+      "description": "Short description",
+      "contact_name": "Your name",
+      "contact_role": "Job title",
+      "contact_email": "Email address",
+      "message": "Additional note or question"
+    },
+    "hints": {
+      "safety_url": "For example a page with tips against scams or fake listings. We link to it as a source.",
+      "description": "Two or three sentences we may use: what the platform does, who it is for, and what makes it trustworthy."
+    },
+    "consent": "I agree that De Huur Radar uses these details to review my submission and contact me.",
+    "privacy": "We only use your details for this submission and never share them. Want them removed? Email info{'@'}streatsdesign.nl.",
+    "submit": "Send submission",
+    "submitting": "Sending…",
+    "successTitle": "Thanks, we received your submission",
+    "successText": "We will look at your platform and the information you sent, and get back to you by email within a few working days. Nothing goes online before we have agreed on it with you.",
+    "successBack": "To rental sites",
+    "howTitle": "How it works",
+    "howStep1": "You send a short description and a link to your page about searching safely.",
+    "howStep2": "We check the site and the information ourselves. Inclusion is free and never automatic.",
+    "howStep3": "If approved, we mention your platform with a source link in the FAQ or the rental sites overview. We let you know before it goes live.",
+    "questions": "Questions? Email",
+    "errors": {
+      "required": "Please fill in this field.",
+      "url": "Enter a full link starting with https://",
+      "email": "Enter a valid email address.",
+      "description": "Write at least a few words (20 characters or more).",
+      "consent": "Please tick this box, otherwise we cannot process your submission.",
+      "invalid": "Please check this field.",
+      "tooMany": "You have just sent a few submissions. Please try again in ten minutes.",
+      "generic": "Sending failed. Please try again later or email us at info{'@'}streatsdesign.nl.",
+      "expired": "The form was open for too long. Please click send once more."
+    },
+    "ctaText": "Work at a rental platform with tips on searching safely?",
+    "ctaLink": "Submit your platform",
+    "footerLink": "Submit a platform"
   }
 }

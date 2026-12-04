@@ -1,7 +1,7 @@
 {
   "meta": {
     "homeTitle": "Is deze huuradvertentie betrouwbaar? Gratis scamcheck | De Huur Radar",
-    "homeDescription": "Twijfel je of een woningadvertentie betrouwbaar is? Plak de link of tekst en zie direct of het oplichting kan zijn: een risicoscore van 0 tot 100 met uitleg. Gratis, zonder account.",
+    "homeDescription": "Is deze huuradvertentie betrouwbaar? Plak de link of tekst en zie direct of het oplichting kan zijn: een risicoscore van 0 tot 100 met uitleg. Gratis.",
     "title": "De Huur Radar | Oplichting en huurfraude herkennen met een gratis huur scam check",
     "description": "Veilig huren in Nederland: controleer een huurwoning of kamer op huur scam voor je betaalt. Risicoscore 0–100, benchmark per stad, betrouwbare huurwebsites en herkenbare signalen. Zonder account.",
     "keywords": "oplichting woning, oplichting huurwoning, scam woning, nep huurwoning, huurfraude, huur scam, woningadvertentie betrouwbaar, huuradvertentie checken, kamer huren oplichting, veilig huren",
@@ -62,14 +62,14 @@
   },
   "check": {
     "metaTitle": "Huuradvertentie checken op oplichting en scam | De Huur Radar",
-    "metaDescription": "Gratis huur scam check: plak een huurwoning- of kameradvertentie (URL of tekst) en krijg meteen een risicoscore 0–100 met uitleg. Benchmark per stad, WhatsApp/vooruitbetaling/Western Union signalen, OCR op screenshots. Veilig huren zonder account.",
+    "metaDescription": "Gratis huur scam check: plak een advertentie (URL of tekst) en krijg een risicoscore 0–100 met uitleg over signalen van oplichting en huurfraude.",
     "pageTitle": "Advertentie analyseren",
     "pageLead": "Plak de tekst of link van een kamer, studio of hele woning. Je krijgt een risicoscore en ziet welke signalen meetellen.",
     "backHome": "Terug naar de startpagina"
   },
   "about": {
     "metaTitle": "Over De Huur Radar: waarom, wat en hoe",
-    "metaDescription": "Waarom een advertentie controleren voor je betaalt, wat je krijgt (score, benchmark, signalen, rapport) en hoe De Huur Radar werkt: transparante regels, optionele AI, geen account.",
+    "metaDescription": "Waarom je een advertentie controleert voor je betaalt, wat je krijgt (score, benchmark, signalen, rapport) en hoe De Huur Radar werkt. Zonder account.",
     "title": "Waarom, wat en hoe",
     "missionBody": "De Huur Radar helpt je een huurwoning- of kameradvertentie te beoordelen voor je geld of gevoelige gegevens deelt. De score komt uit vaste regels die je zelf kunt nalezen. Wil je meer uitleg, dan kun je er een taalmodel bij aanzetten. Je hebt geen account nodig: plak tekst of een link en je ziet de risicoscore met de redenen erbij.",
     "whyTitle": "Waarom eerst analyseren?",
@@ -261,7 +261,7 @@
   },
   "sites": {
     "metaTitle": "Betrouwbare huurwebsites in Nederland: gratis en freemium | De Huur Radar",
-    "metaDescription": "Overzicht van bekende, betrouwbare NL huurwebsites om een huurwoning, studio of studentenkamer te huren. Met duidelijke labels gratis, freemium of betaald, plus voorbeelden voor sociale huur en expats. Zonder reclame, zonder account.",
+    "metaDescription": "Betrouwbare huurwebsites in Nederland voor een woning, studio of studentenkamer. Met labels gratis, freemium of betaald. Zonder reclame, zonder account.",
     "title": "Betrouwbare huurwebsites per regio in Nederland",
     "intro": "Een korte selectie van bekende Nederlandse platforms om een huurwoning of kamer te vinden, per regio. Veel sites zijn landelijk; sociale huur loopt meestal via een regionaal woningnet. Per site staat of hij voor de huurder gratis, freemium (bekijken gratis, reageren met premium) of betaald is, zodat je niet voor niets een abonnement afsluit. Check een advertentie die je vindt met onze huur scam check voor je betaalt.",
     "disclaimer": "Deze lijst is geen advies of aanbeveling. Prijzen, aanbod en regio’s veranderen snel, dus kijk zelf naar de actuele voorwaarden op de website. Onze tip: gebruik een gratis platform en controleer de advertentie met de huur scam check.",
@@ -297,7 +297,7 @@
   },
   "faq": {
     "metaTitle": "FAQ oplichting woning en huurfraude: veilig huren | De Huur Radar",
-    "metaDescription": "Antwoorden op vragen over oplichting bij huurwoningen en kamers: hoe check je of een woningadvertentie betrouwbaar is, hoe herken je een scam-woning en waar meld je huurfraude?",
+    "metaDescription": "Vragen over oplichting bij huurwoningen: hoe check je of een advertentie betrouwbaar is, hoe herken je een scam-woning en waar meld je huurfraude?",
     "backToHome": "Terug naar de startpagina",
     "contactTitle": "Contact",
     "contactIntro": "Vragen over deze tool of de website? Stuur een e-mail naar:",
@@ -334,7 +334,8 @@
     "a13": "Doe aangifte bij de politie (online of op het bureau) en meld het bij de Fraudehelpdesk. Bel ook meteen je bank als je al betaald hebt, en meld de advertentie bij het platform waar je hem vond. Heb je een kopie van je ID gestuurd, meld dat dan bij het Centraal Meldpunt Identiteitsfraude.",
     "q14": "Wat zeggen huurplatforms zelf over veilig zoeken?",
     "a14": "Grote platforms zoals Pararius en Huurwoningen.nl hebben een eigen pagina met tips; de links staan hieronder. Huurwoningen.nl schrijft bijvoorbeeld dat het zelf geen woningen verhuurt en je dus nooit om borg, huur of een andere betaling voor een woning vraagt. Ook vragen ze nooit via een privébericht, e-mail, sms of WhatsApp om geld, je wachtwoord of je betaalgegevens. Volgens hun pagina bekijkt hun team advertenties van particuliere verhuurders voordat die online gaan, maar ze zeggen er zelf bij dat geen controle elke oplichter tegenhoudt. Hun tips sluiten aan op de onze: betaal pas borg na een bezichtiging en een getekend huurcontract, gebruik geen anonieme betaalwijzen zoals Western Union of MoneyGram, en geef pas een kopie van je ID als je het contract tekent. Klopt een advertentie niet, meld hem dan bij het platform. Let ook op nepaccounts op social media die de naam van een platform gebruiken: op de site van het platform staat welke kanalen echt van hen zijn.",
-    "platformLinksLabel": "Veiligheidspagina’s van platforms"
+    "platformLinksLabel": "Veiligheidspagina’s van platforms",
+    "platformDescBy": "Tekst van {name}"
   },
   "footer": {
     "navAria": "Analyse en veelgestelde vragen",
@@ -418,5 +419,55 @@
     "empty": "Er staan nog geen blogposts online.",
     "notFound": "Deze blogpost bestaat niet (meer).",
     "keywords": "blog huurfraude, veilig huren, huurplatforms tips, oplichting huurwoning, Pararius oplichting, Huurwoningen.nl veilig huren"
+  },
+  "apply": {
+    "metaTitle": "Huurplatform aanmelden voor de tips over veilig huren | De Huur Radar",
+    "metaDescription": "Heb je een huurplatform of verhuurbedrijf met een pagina over veilig zoeken? Meld je aan voor een vermelding met bron in de FAQ of bij de huursites.",
+    "back": "Terug naar huursites",
+    "title": "Je huurplatform aanmelden",
+    "intro": "Werk je bij een huurplatform of verhuurbedrijf en heb je een pagina met tips om veilig te zoeken? Meld je hier aan. We bekijken elke aanmelding zelf en noemen alleen platforms die woningzoekers echt verder helpen.",
+    "groupPlatform": "Over het platform",
+    "groupContact": "Contactpersoon",
+    "optional": "(optioneel)",
+    "fields": {
+      "platform_name": "Naam van het platform of bedrijf",
+      "website_url": "Website",
+      "safety_url": "Link naar je pagina over veilig zoeken",
+      "description": "Korte beschrijving",
+      "contact_name": "Je naam",
+      "contact_role": "Functie",
+      "contact_email": "E-mailadres",
+      "message": "Toelichting of vraag"
+    },
+    "hints": {
+      "safety_url": "Bijvoorbeeld een pagina met tips tegen oplichting of nepadvertenties. Hier verwijzen we naar als bron.",
+      "description": "Twee of drie zinnen die we mogen gebruiken: wat het platform doet, voor wie, en wat het betrouwbaar maakt."
+    },
+    "consent": "Ik ga ermee akkoord dat De Huur Radar deze gegevens gebruikt om mijn aanmelding te beoordelen en contact met mij op te nemen.",
+    "privacy": "We gebruiken je gegevens alleen voor deze aanmelding en delen ze niet met anderen. Wil je dat we ze verwijderen? Mail dan naar info{'@'}streatsdesign.nl.",
+    "submit": "Aanmelding versturen",
+    "submitting": "Bezig met versturen…",
+    "successTitle": "Bedankt, je aanmelding is binnen",
+    "successText": "We bekijken je platform en de informatie die je stuurde. Binnen een paar werkdagen hoor je van ons per mail. Er komt niets online voordat we het met je hebben afgestemd.",
+    "successBack": "Naar de huursites",
+    "howTitle": "Zo werkt het",
+    "howStep1": "Je stuurt een korte beschrijving en de link naar je pagina over veilig zoeken.",
+    "howStep2": "We kijken zelf naar de site en de informatie. Opname is gratis en gaat nooit automatisch.",
+    "howStep3": "Zijn we akkoord, dan noemen we je platform met bronvermelding in de FAQ of bij de huursites. Je hoort het van ons voor het online staat.",
+    "questions": "Vragen? Mail naar",
+    "errors": {
+      "required": "Vul dit veld in.",
+      "url": "Vul een volledige link in die begint met https://",
+      "email": "Vul een geldig e-mailadres in.",
+      "description": "Schrijf minstens een paar woorden (20 tekens of meer).",
+      "consent": "Vink dit aan, anders kunnen we je aanmelding niet in behandeling nemen.",
+      "invalid": "Controleer dit veld.",
+      "tooMany": "Je hebt net al een paar keer verstuurd. Probeer het over tien minuten opnieuw.",
+      "generic": "Versturen lukte niet. Probeer het later opnieuw of mail ons op info{'@'}streatsdesign.nl.",
+      "expired": "Het formulier stond te lang open. Klik nog een keer op versturen."
+    },
+    "ctaText": "Werk je bij een huurplatform met tips over veilig zoeken?",
+    "ctaLink": "Meld je platform aan",
+    "footerLink": "Platform aanmelden"
   }
 }

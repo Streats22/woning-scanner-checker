@@ -31,12 +31,12 @@
       <div class="wsc-container post-body">
         <div class="post-content">
           <template v-for="(block, i) in c.blocks" :key="i">
-            <h2 v-if="block.type === 'h2'" v-reveal class="post-h2">{{ block.text }}</h2>
+            <h2 v-if="block.type === 'h2'" class="post-h2">{{ block.text }}</h2>
             <p v-else-if="block.type === 'p'" class="post-p">{{ block.text }}</p>
             <ul v-else-if="block.type === 'ul'" class="post-ul">
               <li v-for="(item, j) in block.items" :key="j">{{ item }}</li>
             </ul>
-            <aside v-else-if="block.type === 'note'" v-reveal class="post-note">
+            <aside v-else-if="block.type === 'note'" class="post-note">
               <p class="post-note__title">{{ block.title }}</p>
               <p class="post-note__text">{{ block.text }}</p>
             </aside>
@@ -181,7 +181,7 @@ useHead(() => ({
   margin: 2rem 0 0.6rem;
   font-size: clamp(1.35rem, 3vw, 1.75rem);
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   line-height: 1.25;
 }
 
