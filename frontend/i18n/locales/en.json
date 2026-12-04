@@ -256,7 +256,8 @@
     "menuClose": "Close menu",
     "menuSectionPages": "Pages",
     "menuSectionLanguage": "Language",
-    "menuSectionAppearance": "Appearance"
+    "menuSectionAppearance": "Appearance",
+    "blog": "Blog"
   },
   "sites": {
     "metaTitle": "Trusted Dutch rental websites: free and freemium | De Huur Radar",
@@ -401,6 +402,23 @@
     "breadcrumbAria": "Breadcrumb",
     "keywords": "rental scam Netherlands, fake rental listing, spot a rental scam, housing scam, check rental listing, rental fraud signs, room scam",
     "faqLink": "Also read the guide: how to spot a rental scam"
+  },
+  "blog": {
+    "metaTitle": "Blog on safe renting and rental fraud | De Huur Radar",
+    "metaDescription": "News and tips from De Huur Radar: working with rental platforms, new scammer tricks and how to search for a rental home safely in the Netherlands.",
+    "eyebrow": "Blog",
+    "title": "News and tips on safe renting",
+    "lead": "Short posts on new scammer tricks, what rental platforms advise and how to search safely for a home or room.",
+    "readMore": "Read more",
+    "minutes": "{n} min read",
+    "published": "Published",
+    "updated": "Updated",
+    "back": "All posts",
+    "sourcesTitle": "Sources",
+    "sourcesIntro": "What we write about platforms comes from their own pages. Read those yourself for the current situation.",
+    "empty": "No posts yet.",
+    "notFound": "This blog post does not exist (anymore).",
+    "keywords": "rental fraud blog, safe renting Netherlands, rental platform tips, rental scam, Pararius fraud, Huurwoningen.nl safety"
   },
   "apply": {
     "metaTitle": "Submit your rental platform for our safe renting tips | De Huur Radar",
