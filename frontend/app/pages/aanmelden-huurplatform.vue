@@ -109,7 +109,7 @@
             </Transition>
           </div>
 
-          <aside v-reveal="1" class="apply-aside" aria-labelledby="apply-how">
+          <aside class="apply-aside" aria-labelledby="apply-how">
             <h2 id="apply-how" class="apply-aside__title">{{ t('apply.howTitle') }}</h2>
             <ol class="apply-steps">
               <li v-for="n in 3" :key="n" class="apply-steps__item">
@@ -534,7 +534,7 @@ useWscSeo({
   margin: 0;
   font-size: 1.5rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 

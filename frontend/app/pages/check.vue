@@ -323,7 +323,7 @@
               <li
                 v-for="(row, i) in result.risk_breakdown"
                 :key="i"
-                v-reveal="i"
+               
                 class="risk-list__item"
               >
                 <span class="risk-list__head">
@@ -351,7 +351,7 @@
 
           <section
             v-if="result.ai_findings"
-            v-reveal
+           
             class="ai-findings"
             aria-labelledby="ai-findings-title"
           >
@@ -395,7 +395,7 @@
           <template v-if="result.what_to_verify?.length">
             <h2 class="section-title font-display">{{ t('result.whatToVerify') }}</h2>
             <ul class="verify-list">
-              <li v-for="(line, i) in result.what_to_verify" :key="i" v-reveal="i" class="verify-list__item">
+              <li v-for="(line, i) in result.what_to_verify" :key="i" class="verify-list__item">
                 <label class="verify-list__label">
                   <input type="checkbox" class="verify-list__box">
                   <span class="verify-list__text">{{ line }}</span>
@@ -1418,7 +1418,7 @@ html.dark .ai-toggle__input:checked + .ai-toggle__label .ai-toggle__thumb {
 .score-block__risk {
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   line-height: 1.05;
 }
 
@@ -1836,7 +1836,7 @@ html.dark .benchmark-focus {
 
 @media (prefers-reduced-motion: no-preference) {
   .verify-list__box:checked {
-    animation: verify-tick 0.3s var(--ease-spring);
+    animation: verify-tick 0.3s var(--ease-out);
   }
 }
 

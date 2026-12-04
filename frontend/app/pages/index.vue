@@ -4,10 +4,10 @@
       <Transition name="wsc-locale" mode="out-in">
         <div :key="locale" class="wsc-container home-hero__inner">
           <div class="home-hero__copy">
-            <h1 class="home-hero__title font-display hero-reveal hero-reveal--1">{{ t('hero.title') }}</h1>
-            <p class="home-hero__sub hero-reveal hero-reveal--2">{{ t('hero.subtitle') }}</p>
+            <h1 class="home-hero__title font-display">{{ t('hero.title') }}</h1>
+            <p class="home-hero__sub">{{ t('hero.subtitle') }}</p>
 
-            <form class="home-hero__form hero-reveal hero-reveal--3" @submit.prevent="onHeroSubmit">
+            <form class="home-hero__form" @submit.prevent="onHeroSubmit">
               <label class="sr-only" for="home-hero-input">{{ t('home.heroInputLabel') }}</label>
               <input
                 id="home-hero-input"
@@ -21,12 +21,12 @@
                 {{ t('form.submit') }}
               </button>
             </form>
-            <p class="home-hero__alt hero-reveal hero-reveal--3">
+            <p class="home-hero__alt">
               {{ t('home.heroScreenshotHint') }}
               <NuxtLink class="home-hero__alt-link" :to="localePath('/check')">{{ t('home.heroScreenshotLink') }}</NuxtLink>
             </p>
 
-            <ul class="home-hero__pillars hero-reveal hero-reveal--4" :aria-label="t('trust.pillarsLabel')">
+            <ul class="home-hero__pillars" :aria-label="t('trust.pillarsLabel')">
               <li v-for="(line, i) in trustPillars" :key="i" class="home-hero__pillar">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>
                 {{ line }}
@@ -34,7 +34,7 @@
             </ul>
           </div>
 
-          <figure class="home-sample hero-reveal hero-reveal--5" :aria-label="t('home.sampleAria')">
+          <figure class="home-sample" :aria-label="t('home.sampleAria')">
             <div class="home-sample__screen">
               <figcaption class="home-sample__caption">{{ t('home.sampleCaption') }}</figcaption>
               <div class="home-sample__card home-sample__card--score">
@@ -61,7 +61,7 @@
 
         <section class="landing-grid" aria-labelledby="landing-more-title">
           <h2 id="landing-more-title" class="sr-only">{{ t('home.landingMoreTitle') }}</h2>
-          <NuxtLink v-reveal="0" class="landing-card" :to="localePath('/check')">
+          <NuxtLink class="landing-card" :to="localePath('/check')">
             <span class="landing-card__icon landing-card__icon--check" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
             </span>
@@ -69,7 +69,7 @@
             <p class="landing-card__body">{{ t('home.cardCheckBody') }}</p>
             <span class="landing-card__link">{{ t('home.cardCheckLink') }} →</span>
           </NuxtLink>
-          <NuxtLink v-reveal="1" class="landing-card" :to="localePath('/huursites')">
+          <NuxtLink class="landing-card" :to="localePath('/huursites')">
             <span class="landing-card__icon landing-card__icon--sites" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /></svg>
             </span>
@@ -77,7 +77,7 @@
             <p class="landing-card__body">{{ t('home.cardSitesBody') }}</p>
             <span class="landing-card__link">{{ t('home.cardSitesLink') }} →</span>
           </NuxtLink>
-          <NuxtLink v-reveal="2" class="landing-card" :to="localePath('/oplichting-woning-herkennen')">
+          <NuxtLink class="landing-card" :to="localePath('/oplichting-woning-herkennen')">
             <span class="landing-card__icon landing-card__icon--guide" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M12 8v5M12 16.5v.5" /></svg>
             </span>
@@ -85,7 +85,7 @@
             <p class="landing-card__body">{{ t('home.cardGuideBody') }}</p>
             <span class="landing-card__link">{{ t('home.cardGuideLink') }} →</span>
           </NuxtLink>
-          <NuxtLink v-reveal="3" class="landing-card" :to="localePath('/faq')">
+          <NuxtLink class="landing-card" :to="localePath('/faq')">
             <span class="landing-card__icon landing-card__icon--faq" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17v.5" /></svg>
             </span>
@@ -95,7 +95,7 @@
           </NuxtLink>
         </section>
 
-        <section v-reveal class="home-cta">
+        <section class="home-cta">
           <p class="home-cta__text font-display">{{ t('hero.title') }}</p>
           <NuxtLink class="wsc-btn wsc-btn--action" :to="localePath('/check')">{{ t('home.ctaAfterStory') }}</NuxtLink>
         </section>
@@ -160,7 +160,7 @@ useHead(() => ({
   font-size: clamp(2.35rem, 6.2vw, 4.5rem);
   font-weight: 800;
   line-height: 0.98;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   color: var(--on-brand);
 }
 
@@ -264,47 +264,6 @@ useHead(() => ({
 .home-hero__pillar svg {
   color: #8fe3b8;
   flex-shrink: 0;
-}
-
-/* Voorbeeld-telefoon */
-@media (prefers-reduced-motion: no-preference) {
-  .home-sample__screen {
-    animation: home-sample-float 6s ease-in-out 1.2s infinite;
-  }
-
-  .home-sample__row {
-    animation: home-sample-row 0.5s var(--ease-out) both;
-  }
-
-  .home-sample__row:nth-child(1) { animation-delay: 0.9s; }
-  .home-sample__row:nth-child(2) { animation-delay: 1.05s; }
-  .home-sample__row:nth-child(3) { animation-delay: 1.2s; }
-
-  .home-sample__pts {
-    display: inline-block;
-    animation: home-sample-pop 0.45s var(--ease-spring) both;
-    animation-delay: inherit;
-  }
-}
-
-@keyframes home-sample-float {
-  50% {
-    translate: 0 -8px;
-  }
-}
-
-@keyframes home-sample-row {
-  from {
-    opacity: 0;
-    translate: 18px 0;
-  }
-}
-
-@keyframes home-sample-pop {
-  from {
-    scale: 0.4;
-    opacity: 0;
-  }
 }
 
 .home-sample {
@@ -430,8 +389,7 @@ useHead(() => ({
   text-decoration: none;
   transition:
     box-shadow var(--duration-fast) var(--ease-out),
-    background var(--duration-fast) var(--ease-out),
-    transform var(--duration-normal) var(--ease-out);
+    background var(--duration-fast) var(--ease-out);
 }
 
 .landing-card:hover {
@@ -442,13 +400,6 @@ useHead(() => ({
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .landing-card:hover {
-    transform: translateY(-4px);
-  }
-
-  .landing-card:hover .landing-card__icon {
-    transform: rotate(-6deg) scale(1.06);
-  }
 }
 
 .landing-card:focus-visible {
@@ -460,7 +411,7 @@ useHead(() => ({
 .landing-card__icon {
   width: 48px;
   height: 48px;
-  transition: transform var(--duration-normal) var(--ease-spring);
+  transition: transform var(--duration-normal) var(--ease-out);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
@@ -491,7 +442,7 @@ useHead(() => ({
   margin: 0.35rem 0 0;
   font-size: 1.35rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
@@ -527,7 +478,7 @@ useHead(() => ({
   font-size: clamp(1.4rem, 3vw, 2rem);
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
 .home-cta .wsc-btn {
@@ -539,36 +490,4 @@ useHead(() => ({
   outline-color: var(--brand-soft);
 }
 
-/* Inkomende animatie hero */
-.hero-reveal {
-  opacity: 0;
-  animation: wsc-fade-in-up var(--duration-slow) var(--ease-out) forwards;
-}
-
-.hero-reveal--1 {
-  animation-delay: 0.04s;
-}
-
-.hero-reveal--2 {
-  animation-delay: 0.1s;
-}
-
-.hero-reveal--3 {
-  animation-delay: 0.16s;
-}
-
-.hero-reveal--4 {
-  animation-delay: 0.22s;
-}
-
-.hero-reveal--5 {
-  animation-delay: 0.28s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-reveal {
-    opacity: 1;
-    animation: none;
-  }
-}
 </style>

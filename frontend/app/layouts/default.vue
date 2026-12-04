@@ -941,7 +941,7 @@ useHead(() => ({
   padding: 0.2rem 0;
   font-size: 2rem;
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   color: var(--on-brand);
   text-decoration: none;
@@ -1044,7 +1044,7 @@ useHead(() => ({
 .brand__name {
   font-weight: 800;
   font-size: 1.2rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--on-brand);
 }
@@ -1254,7 +1254,7 @@ useHead(() => ({
 }
 
 .back-to-top:hover {
-  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--brand) 86%, #ffffff);
 }
 
 .back-to-top:active {
@@ -1350,7 +1350,7 @@ html.dark .back-to-top {
 .footer__brand-name {
   font-weight: 800;
   font-size: 1.15rem;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .footer__note {
@@ -1388,7 +1388,7 @@ html.dark .back-to-top {
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .footer__nav-link:hover {
-    transform: translateX(3px);
+    transform: none;
   }
 }
 
