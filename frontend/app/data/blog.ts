@@ -62,7 +62,7 @@ export const blogPosts: BlogPost[] = [
       blocks: [
         {
           type: 'p',
-          text: 'Begin december was het stil op de huurmarkt. Toch komt er per 1 januari 2027 een aantal veranderingen aan die je als huurder of woningzoeker wilt kennen. Hieronder lees je wat er verandert. Daarna kijken we terug op 2026, een jaar met hogere huren, minder aanbod en nieuwe trucs van oplichters.',
+          text: 'Begin december was er weinig nieuws over de huurmarkt. Op 1 januari 2027 verandert er wel het een en ander: de huurgrenzen gaan omhoog en het puntenstelsel wordt aangepast. Onderaan kijken we terug op 2026.',
         },
         { type: 'h2', text: 'De huurgrenzen gaan omhoog' },
         {
@@ -80,7 +80,7 @@ export const blogPosts: BlogPost[] = [
         { type: 'h2', text: 'Het puntenstelsel verandert' },
         {
           type: 'p',
-          text: 'Ook het puntenstelsel zelf wordt op 1 januari 2027 aangepast. Het besluit staat in het Staatsblad (2026, 267). Dit zijn de wijzigingen die huurders het meest merken:',
+          text: 'Ook het puntenstelsel zelf wordt op 1 januari 2027 aangepast. Het besluit staat in het Staatsblad (2026, 267). Er verandert het volgende:',
         },
         {
           type: 'ul',
@@ -103,11 +103,11 @@ export const blogPosts: BlogPost[] = [
         { type: 'h2', text: 'Terugblik: zo was 2026' },
         {
           type: 'p',
-          text: 'Wie dit jaar een woning in de vrije sector huurde, betaalde meer dan een jaar eerder. Volgens Pararius was de gemiddelde huur voor een nieuwe huurder in het derde kwartaal €1.914 per maand. Dat is 2,4% meer dan een jaar eerder. Per vierkante meter ging de prijs met 4,4% omhoog, naar €20,92.',
+          text: 'Volgens Pararius betaalde een nieuwe huurder in de vrije sector in het derde kwartaal gemiddeld €1.914 per maand. Dat is 2,4% meer dan een jaar eerder. Per vierkante meter ging de prijs met 4,4% omhoog, naar €20,92.',
         },
         {
           type: 'p',
-          text: 'Het aanbod bleef krimpen. In het derde kwartaal kwamen er via Pararius 13.517 huurwoningen op de markt, 12,9% minder dan een jaar eerder. In het goedkoopste deel van de vrije sector, tussen €1.228 en €1.500 per maand, werden 23% minder woningen verhuurd. In het segment tussen €1.500 en €2.000 werden er juist meer verhuurd.',
+          text: 'Er kwamen in dat kwartaal via Pararius 13.517 huurwoningen op de markt, 12,9% minder dan een jaar eerder. In het goedkoopste deel van de vrije sector, tussen €1.228 en €1.500 per maand, werden 23% minder woningen verhuurd. In het segment tussen €1.500 en €2.000 werden er juist meer verhuurd.',
         },
         {
           type: 'p',
@@ -116,28 +116,28 @@ export const blogPosts: BlogPost[] = [
         { type: 'h2', text: 'Huurfraude: nieuwe trucs' },
         {
           type: 'p',
-          text: 'Oplichters waren dit jaar vooral in de zomer actief, als veel studenten een kamer zoeken voor het nieuwe studiejaar. Er zijn geen officiële cijfers over heel 2026. Wel zagen we twee trucs vaker terugkomen.',
+          text: 'Oplichters waren dit jaar vooral in de zomer actief, als veel studenten een kamer zoeken voor het nieuwe studiejaar. Officiële cijfers over heel 2026 zijn er niet. Twee trucs kwamen dit jaar vaak in het nieuws.',
         },
         {
           type: 'ul',
           items: [
-            'Oplichting na een echte bezichtiging. De oplichter huurt of leent een woning voor een paar dagen, laat je die bekijken en vraagt meteen een contract te tekenen en borg te betalen. De Fraudehelpdesk waarschuwt hiervoor. Een bezichtiging is dus geen garantie meer.',
+            'Oplichting na een echte bezichtiging. De oplichter huurt of leent een woning voor een paar dagen, laat je die bekijken en vraagt meteen een contract te tekenen en borg te betalen. De Fraudehelpdesk waarschuwt hiervoor. Ook na een bezichtiging kun je dus nog opgelicht worden.',
             'Nepkamers op TikTok. De Fraudehelpdesk kreeg in de eerste helft van 2026 175 meldingen over nepadvertenties voor studentenkamers op TikTok, tegen 21 in het halfjaar daarvoor. Vaak gebruiken de oplichters foto’s van Pararius en vragen ze geld voor een bezichtiging.',
           ],
         },
         {
           type: 'note',
           title: 'Twijfel je over een advertentie?',
-          text: 'Betaal niets voor je de verhuurder hebt gecheckt en een getekend contract hebt. Vraagt iemand geld voor een bezichtiging of een reservering, stop dan. Bij een bezichtiging kun je in het Kadaster nakijken wie de eigenaar van de woning is.',
+          text: 'Betaal niets voor je de verhuurder hebt gecheckt en een getekend contract hebt. Vraagt iemand geld voor een bezichtiging of een reservering, stop dan. Voor je tekent, kun je in het Kadaster nakijken wie de eigenaar van de woning is.',
         },
         {
           type: 'p',
-          text: 'Plak een advertentie of link in de check van De Huur Radar. We vergelijken de huur met het gemiddelde in de gemeente en zoeken naar signalen die vaak bij oplichting horen. Een lage score betekent niet dat een advertentie zeker te vertrouwen is, het blijft een extra controle naast je eigen onderzoek.',
+          text: 'Plak een advertentie of link in de check van De Huur Radar. We vergelijken de huur met het gemiddelde in de gemeente en zoeken naar signalen die vaak bij oplichting horen. Een lage score betekent niet dat een advertentie zeker te vertrouwen is. Het blijft een extra controle naast je eigen onderzoek.',
         },
         { type: 'cta', text: 'Check een advertentie', to: '/check' },
         {
           type: 'p',
-          text: 'Meer weten over de signalen van oplichting? In onze gids lees je waar je op moet letten.',
+          text: 'In onze gids over oplichting herkennen staan meer signalen en tips.',
         },
         { type: 'cta', text: 'Oplichting herkennen', to: '/oplichting-woning-herkennen' },
       ],
@@ -153,7 +153,7 @@ export const blogPosts: BlogPost[] = [
       blocks: [
         {
           type: 'p',
-          text: 'Early December was quiet on the rental market. Still, a few changes take effect on 1 January 2027 that tenants and home seekers should know about. Below you can read what changes. After that we look back at 2026, a year of higher rents, fewer homes and new scam tricks.',
+          text: 'There was little rental news in early December. On 1 January 2027 a few things do change: the rent limits go up and the points system is adjusted. At the end we look back at 2026.',
         },
         { type: 'h2', text: 'Rent limits go up' },
         {
@@ -171,7 +171,7 @@ export const blogPosts: BlogPost[] = [
         { type: 'h2', text: 'The points system changes' },
         {
           type: 'p',
-          text: 'The points system itself also changes on 1 January 2027. The decree was published in the Staatsblad (2026, 267). These are the changes tenants will notice most:',
+          text: 'The points system itself also changes on 1 January 2027. The decree was published in the Staatsblad (2026, 267). This is what changes:',
         },
         {
           type: 'ul',
@@ -194,11 +194,11 @@ export const blogPosts: BlogPost[] = [
         { type: 'h2', text: 'Looking back: 2026' },
         {
           type: 'p',
-          text: 'Renting in the free sector cost more this year than a year earlier. According to Pararius, the average rent for a new tenant in the third quarter was €1,914 per month, 2.4% more than a year before. Per square metre the price rose 4.4%, to €20.92.',
+          text: 'According to Pararius, a new tenant in the free sector paid an average of €1,914 per month in the third quarter, 2.4% more than a year before. Per square metre the price rose 4.4%, to €20.92.',
         },
         {
           type: 'p',
-          text: 'Supply kept shrinking. In the third quarter, 13,517 rental homes came on the market through Pararius, 12.9% fewer than a year earlier. In the cheapest part of the free sector, between €1,228 and €1,500 per month, 23% fewer homes were let. In the €1,500 to €2,000 segment, more homes were let.',
+          text: 'In that quarter, 13,517 rental homes came on the market through Pararius, 12.9% fewer than a year earlier. In the cheapest part of the free sector, between €1,228 and €1,500 per month, 23% fewer homes were let. In the €1,500 to €2,000 segment, more homes were let.',
         },
         {
           type: 'p',
@@ -207,28 +207,28 @@ export const blogPosts: BlogPost[] = [
         { type: 'h2', text: 'Rental fraud: new tricks' },
         {
           type: 'p',
-          text: 'Scammers were most active this summer, when many students look for a room for the new academic year. There are no official figures for all of 2026 yet. We did see two tricks come up more often.',
+          text: 'Scammers were most active this summer, when many students look for a room for the new academic year. There are no official figures for all of 2026. Two tricks were often in the news this year.',
         },
         {
           type: 'ul',
           items: [
-            'Fraud after a real viewing. The scammer rents or borrows a home for a few days, shows it to you and asks you to sign a contract and pay a deposit straight away. The Fraudehelpdesk warns about this. A viewing is no longer a guarantee.',
+            'Fraud after a real viewing. The scammer rents or borrows a home for a few days, shows it to you and asks you to sign a contract and pay a deposit straight away. The Fraudehelpdesk warns about this. So you can still be scammed after a viewing.',
             'Fake rooms on TikTok. The Fraudehelpdesk received 175 reports about fake student room listings on TikTok in the first half of 2026, up from 21 in the six months before. The scammers often use photos from Pararius and ask for money for a viewing.',
           ],
         },
         {
           type: 'note',
           title: 'Unsure about a listing?',
-          text: 'Do not pay anything before you have checked the landlord and have a signed contract. If someone asks for money for a viewing or a reservation, stop. At a viewing, you can look up the owner of the home in the Kadaster (land registry).',
+          text: 'Do not pay anything before you have checked the landlord and have a signed contract. If someone asks for money for a viewing or a reservation, stop. Before you sign, you can look up the owner of the home in the Kadaster (land registry).',
         },
         {
           type: 'p',
-          text: 'Paste a listing or link into the De Huur Radar check. We compare the rent with the municipal average and look for signals that often come with fraud. A low score does not mean a listing is certainly safe; it is an extra check next to your own research.',
+          text: 'Paste a listing or link into the De Huur Radar check. We compare the rent with the municipal average and look for signals that often come with fraud. A low score does not mean a listing is certainly safe. It is an extra check next to your own research.',
         },
         { type: 'cta', text: 'Check a listing', to: '/check' },
         {
           type: 'p',
-          text: 'Want to know more about the signs of fraud? Our guide explains what to look for.',
+          text: 'Our guide to spotting rental fraud has more signals and tips.',
         },
         { type: 'cta', text: 'Spot rental fraud', to: '/oplichting-woning-herkennen' },
       ],
