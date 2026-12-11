@@ -4,7 +4,7 @@
  *
  * Kostenindicatie:
  *  - free       : zoeken én reageren op een advertentie kost de zoeker niets
- *  - freemium   : basisgebruik gratis, contact/reageren vereist betaald abonnement of premium
+ *  - freemium   : basis gratis; reageren of extra functies (bijv. een Plus-abonnement) kosten geld
  *  - paid       : inschrijfgeld of vast tarief om te kunnen zoeken/reageren
  *
  * Regio-indeling: meeste platforms zijn “landelijk”. Enkele woningcorporaties of
@@ -36,6 +36,11 @@ export interface RentalSite {
   region: RentalSiteRegion
   /** Optioneel: lijst van steden/gebieden voor extra context bij multi- of regionale sites. */
   cities?: string[]
+  /**
+   * Optioneel: naam van de betaalde extra (bijv. 'Pararius+'). Wordt bij freemium-sites
+   * als aparte regel getoond. Alleen invullen als de naam bij de bron is gecontroleerd.
+   */
+  paidOption?: string
   /** Korte uitleg in NL (1 zin) — wat voor advertenties hier staan. */
   noteNl: string
   /** Korte uitleg in EN (1 zin). */
@@ -55,26 +60,29 @@ export const rentalSites: RentalSite[] = [
   {
     name: 'Pararius',
     url: 'https://www.pararius.nl/',
-    cost: 'free',
+    cost: 'freemium',
+    paidOption: 'Pararius+',
     region: 'landelijk',
-    noteNl: 'Vrije-sector huurwoningen via aangesloten makelaars; voor de huurder altijd gratis.',
-    noteEn: 'Free-sector rentals via affiliated agents; always free for the tenant.',
+    noteNl: 'Vrije-sector huurwoningen via aangesloten makelaars; zoeken en reageren is gratis, Pararius+ geeft tegen betaling eerder toegang tot nieuw aanbod.',
+    noteEn: 'Free-sector rentals via affiliated agents; searching and replying is free, paid Pararius+ gives earlier access to new listings.',
   },
   {
     name: 'Huurwoningen.nl',
     url: 'https://www.huurwoningen.nl/',
-    cost: 'free',
+    cost: 'freemium',
+    paidOption: 'Premium',
     region: 'landelijk',
-    noteNl: 'Aanbod van makelaars en verhuurders; reageren via de makelaar is gratis.',
-    noteEn: 'Listings from agents and landlords; replying via the agent is free.',
+    noteNl: 'Aanbod van makelaars en verhuurders; zoeken is gratis, direct reageren op een advertentie gaat via een betaald Premium-abonnement.',
+    noteEn: 'Listings from agents and landlords; searching is free, replying directly to a listing needs a paid Premium subscription.',
   },
   {
     name: 'Direct Wonen',
     url: 'https://www.directwonen.nl/',
-    cost: 'free',
+    cost: 'freemium',
+    paidOption: 'Smart-account',
     region: 'landelijk',
-    noteNl: 'Particuliere en professionele verhuur; gratis voor de zoeker.',
-    noteEn: 'Private and professional rentals; free for searchers.',
+    noteNl: 'Particuliere en professionele verhuur; een gratis account geeft een paar reacties, meer reageren en eerder toegang gaat via een betaald account.',
+    noteEn: 'Private and professional rentals; a free account includes a few replies, more replies and earlier access need a paid account.',
   },
   {
     name: '123Wonen',
