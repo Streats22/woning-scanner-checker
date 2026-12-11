@@ -200,6 +200,6 @@ useHead(() => ({
 
 .blog-card__more {
   font-weight: 700;
-  color: var(--brand);
+  color: var(--accent);
 }
 </style>
