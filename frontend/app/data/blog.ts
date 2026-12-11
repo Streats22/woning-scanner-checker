@@ -47,6 +47,241 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'huurmarkt-december-2026',
+    published: '2026-12-11',
+    modified: '2026-12-11',
+    readingMinutes: 5,
+    nl: {
+      tag: 'Huurmarkt',
+      title: 'Huurmarkt in december: dit verandert er in 2027',
+      metaTitle: 'Huurgrenzen 2027, nieuw puntenstelsel en terugblik op 2026 | De Huur Radar',
+      metaDescription:
+        'Per 1 januari 2027 gaan de huurgrenzen omhoog en verandert het puntenstelsel. Plus een terugblik op 2026: hogere huren, minder aanbod en nieuwe trucs van oplichters.',
+      excerpt:
+        'Per 1 januari gaan de huurgrenzen omhoog en verandert het puntenstelsel. We zetten het nieuws van de afgelopen weken op een rij en kijken terug op 2026.',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Begin december was er weinig nieuws over de huurmarkt. Op 1 januari 2027 verandert er wel het een en ander: de huurgrenzen gaan omhoog en het puntenstelsel wordt aangepast. Onderaan kijken we terug op 2026.',
+        },
+        { type: 'h2', text: 'De huurgrenzen gaan omhoog' },
+        {
+          type: 'p',
+          text: 'Vanaf 1 januari 2027 ligt de grens voor sociale huur op €959,71 per maand. Dat bedrag hoort bij 143 punten in het woningwaarderingsstelsel, het puntenstelsel. In 2026 was de grens €932,93. De bovengrens voor gereguleerde middenhuur, bij 186 punten, gaat van €1.228,07 naar €1.263,32.',
+        },
+        {
+          type: 'p',
+          text: 'Heeft een woning 186 punten of minder, dan mag de verhuurder niet meer vragen dan de maximale huur die bij dat aantal punten hoort. Pas daarboven begint de vrije sector.',
+        },
+        {
+          type: 'p',
+          text: 'Hoeveel de huur in de vrije sector in 2027 maximaal omhoog mag, is nog niet bekend. Volgens Homefinance wordt dat halverwege december duidelijk. Het maximum is het laagste van twee cijfers: de inflatie plus 1 procentpunt, of de cao-loonstijging plus 1 procentpunt. Tot die tijd geldt het maximum van 2026: 4,4%.',
+        },
+        { type: 'h2', text: 'Het puntenstelsel verandert' },
+        {
+          type: 'p',
+          text: 'Ook het puntenstelsel zelf wordt op 1 januari 2027 aangepast. Het besluit staat in het Staatsblad (2026, 267). Er verandert het volgende:',
+        },
+        {
+          type: 'ul',
+          items: [
+            'Woningen zonder balkon, tuin of andere buitenruimte krijgen daarvoor geen minpunten meer.',
+            'Voor een deel van de woningen waarbij de punten voor de WOZ-waarde aan een maximum vastzitten, komt een aparte prijsopslag.',
+            'Kleine rijksmonumenten krijgen in sommige gevallen meer punten.',
+            'De Huurcommissie mag kostendekkende leges gaan vragen. Hoe hoog die worden, bepaalt de minister later in een aparte regeling.',
+          ],
+        },
+        {
+          type: 'p',
+          text: 'Twijfel je of je huur past bij het aantal punten van je woning? Met de huurprijscheck van de Huurcommissie reken je dat zelf na.',
+        },
+        { type: 'h2', text: 'Minder middenhuurwoningen verhuurd' },
+        {
+          type: 'p',
+          text: 'In het derde kwartaal van 2026 werden ruim 16% minder middenhuurwoningen verhuurd dan een jaar eerder. Dat blijkt uit cijfers van makelaarsverenigingen NVM en VGM NL, waar Hart van Nederland over schreef. De belangrijkste reden: eigenaren verkopen hun huurwoningen of halen ze uit de verhuur. Andere woningen worden na een verbouwing in de duurdere vrije sector aangeboden.',
+        },
+        { type: 'h2', text: 'Terugblik: zo was 2026' },
+        {
+          type: 'p',
+          text: 'Volgens Pararius betaalde een nieuwe huurder in de vrije sector in het derde kwartaal gemiddeld €1.914 per maand. Dat is 2,4% meer dan een jaar eerder. Per vierkante meter ging de prijs met 4,4% omhoog, naar €20,92.',
+        },
+        {
+          type: 'p',
+          text: 'Er kwamen in dat kwartaal via Pararius 13.517 huurwoningen op de markt, 12,9% minder dan een jaar eerder. In het goedkoopste deel van de vrije sector, tussen €1.228 en €1.500 per maand, werden 23% minder woningen verhuurd. In het segment tussen €1.500 en €2.000 werden er juist meer verhuurd.',
+        },
+        {
+          type: 'p',
+          text: 'Voor zittende huurders gold in 2026 een maximale huurverhoging van 4,1% in de sociale huur, 6,1% in de middenhuur en 4,4% in de vrije sector.',
+        },
+        { type: 'h2', text: 'Huurfraude: nieuwe trucs' },
+        {
+          type: 'p',
+          text: 'Oplichters waren dit jaar vooral in de zomer actief, als veel studenten een kamer zoeken voor het nieuwe studiejaar. Officiële cijfers over heel 2026 zijn er niet. Twee trucs kwamen dit jaar vaak in het nieuws.',
+        },
+        {
+          type: 'ul',
+          items: [
+            'Oplichting na een echte bezichtiging. De oplichter huurt of leent een woning voor een paar dagen, laat je die bekijken en vraagt meteen een contract te tekenen en borg te betalen. De Fraudehelpdesk waarschuwt hiervoor. Ook na een bezichtiging kun je dus nog opgelicht worden.',
+            'Nepkamers op TikTok. De Fraudehelpdesk kreeg in de eerste helft van 2026 175 meldingen over nepadvertenties voor studentenkamers op TikTok, tegen 21 in het halfjaar daarvoor. Vaak gebruiken de oplichters foto’s van Pararius en vragen ze geld voor een bezichtiging.',
+          ],
+        },
+        {
+          type: 'note',
+          title: 'Twijfel je over een advertentie?',
+          text: 'Betaal niets voor je de verhuurder hebt gecheckt en een getekend contract hebt. Vraagt iemand geld voor een bezichtiging of een reservering, stop dan. Voor je tekent, kun je in het Kadaster nakijken wie de eigenaar van de woning is.',
+        },
+        {
+          type: 'p',
+          text: 'Plak een advertentie of link in de check van De Huur Radar. We vergelijken de huur met het gemiddelde in de gemeente en zoeken naar signalen die vaak bij oplichting horen. Een lage score betekent niet dat een advertentie zeker te vertrouwen is. Het blijft een extra controle naast je eigen onderzoek.',
+        },
+        { type: 'cta', text: 'Check een advertentie', to: '/check' },
+        {
+          type: 'p',
+          text: 'In onze gids over oplichting herkennen staan meer signalen en tips.',
+        },
+        { type: 'cta', text: 'Oplichting herkennen', to: '/oplichting-woning-herkennen' },
+      ],
+    },
+    en: {
+      tag: 'Rental market',
+      title: 'The rental market in December: what changes in 2027',
+      metaTitle: 'Dutch rent limits 2027, new points system and 2026 review | De Huur Radar',
+      metaDescription:
+        'On 1 January 2027 the Dutch rent limits go up and the points system changes. Plus a look back at 2026: higher rents, fewer homes and new scam tricks.',
+      excerpt:
+        'On 1 January the rent limits go up and the points system changes. We sum up the news of the past weeks and look back at 2026.',
+      blocks: [
+        {
+          type: 'p',
+          text: 'There was little rental news in early December. On 1 January 2027 a few things do change: the rent limits go up and the points system is adjusted. At the end we look back at 2026.',
+        },
+        { type: 'h2', text: 'Rent limits go up' },
+        {
+          type: 'p',
+          text: 'From 1 January 2027 the limit for social housing is €959.71 per month. That amount belongs to 143 points in the home valuation system (WWS), the points system. In 2026 the limit was €932.93. The upper limit for regulated mid-rent, at 186 points, goes from €1,228.07 to €1,263.32.',
+        },
+        {
+          type: 'p',
+          text: 'If a home has 186 points or fewer, the landlord may not charge more than the maximum rent for that number of points. The free sector only starts above that.',
+        },
+        {
+          type: 'p',
+          text: 'The maximum rent increase for the free sector in 2027 is not known yet. According to Homefinance it will be announced in mid-December. The maximum is the lower of two numbers: inflation plus 1 percentage point, or collective wage growth plus 1 percentage point. Until then the 2026 maximum of 4.4% applies.',
+        },
+        { type: 'h2', text: 'The points system changes' },
+        {
+          type: 'p',
+          text: 'The points system itself also changes on 1 January 2027. The decree was published in the Staatsblad (2026, 267). This is what changes:',
+        },
+        {
+          type: 'ul',
+          items: [
+            'Homes without a balcony, garden or other outdoor space no longer get minus points for it.',
+            'Some homes whose points for the WOZ value are capped get a separate price surcharge.',
+            'Small listed monuments get more points in some cases.',
+            'The Huurcommissie (rent tribunal) may start charging cost-covering fees. The minister will set the amounts later in a separate regulation.',
+          ],
+        },
+        {
+          type: 'p',
+          text: 'Not sure whether your rent matches the points of your home? You can work it out yourself with the Huurcommissie’s rent check.',
+        },
+        { type: 'h2', text: 'Fewer mid-rent homes let' },
+        {
+          type: 'p',
+          text: 'In the third quarter of 2026, just over 16% fewer mid-rent homes were let than a year earlier. That is according to figures from the estate agent associations NVM and VGM NL, reported by Hart van Nederland. The main reason: owners sell their rental homes or take them off the rental market. Other homes are renovated and then offered in the more expensive free sector.',
+        },
+        { type: 'h2', text: 'Looking back: 2026' },
+        {
+          type: 'p',
+          text: 'According to Pararius, a new tenant in the free sector paid an average of €1,914 per month in the third quarter, 2.4% more than a year before. Per square metre the price rose 4.4%, to €20.92.',
+        },
+        {
+          type: 'p',
+          text: 'In that quarter, 13,517 rental homes came on the market through Pararius, 12.9% fewer than a year earlier. In the cheapest part of the free sector, between €1,228 and €1,500 per month, 23% fewer homes were let. In the €1,500 to €2,000 segment, more homes were let.',
+        },
+        {
+          type: 'p',
+          text: 'For sitting tenants, the maximum rent increase in 2026 was 4.1% for social housing, 6.1% for mid-rent and 4.4% for the free sector.',
+        },
+        { type: 'h2', text: 'Rental fraud: new tricks' },
+        {
+          type: 'p',
+          text: 'Scammers were most active this summer, when many students look for a room for the new academic year. There are no official figures for all of 2026. Two tricks were often in the news this year.',
+        },
+        {
+          type: 'ul',
+          items: [
+            'Fraud after a real viewing. The scammer rents or borrows a home for a few days, shows it to you and asks you to sign a contract and pay a deposit straight away. The Fraudehelpdesk warns about this. So you can still be scammed after a viewing.',
+            'Fake rooms on TikTok. The Fraudehelpdesk received 175 reports about fake student room listings on TikTok in the first half of 2026, up from 21 in the six months before. The scammers often use photos from Pararius and ask for money for a viewing.',
+          ],
+        },
+        {
+          type: 'note',
+          title: 'Unsure about a listing?',
+          text: 'Do not pay anything before you have checked the landlord and have a signed contract. If someone asks for money for a viewing or a reservation, stop. Before you sign, you can look up the owner of the home in the Kadaster (land registry).',
+        },
+        {
+          type: 'p',
+          text: 'Paste a listing or link into the De Huur Radar check. We compare the rent with the municipal average and look for signals that often come with fraud. A low score does not mean a listing is certainly safe. It is an extra check next to your own research.',
+        },
+        { type: 'cta', text: 'Check a listing', to: '/check' },
+        {
+          type: 'p',
+          text: 'Our guide to spotting rental fraud has more signals and tips.',
+        },
+        { type: 'cta', text: 'Spot rental fraud', to: '/oplichting-woning-herkennen' },
+      ],
+    },
+    sources: [
+      {
+        title: 'Homefinance: huurgrenzen en huurverhoging 2027 (26 november 2026)',
+        titleEn: 'Homefinance: rent limits and rent increase 2027 (Dutch)',
+        url: 'https://www.homefinance.nl/nieuws-blog/2026/deze-huurders-krijgen-in-december-bericht-over-hun-huur-voor-volgend-jaar-301972/',
+      },
+      {
+        title: 'NJB: Besluit woningwaardering huur, Stb. 2026, 267',
+        titleEn: 'NJB: decree on home valuation, Stb. 2026, 267 (Dutch)',
+        url: 'https://www.njb.nl/wetgeving/staatsbladen/woningwaardering-huur/',
+      },
+      {
+        title: 'De Belegger: huurregels 2027 (3 december 2026)',
+        titleEn: 'De Belegger: rental rules 2027 (Dutch)',
+        url: 'https://www.debelegger.nl/post/sociale-huur-2027-huurregels-particuliere-vastgoedbelegger',
+      },
+      {
+        title: 'Hart van Nederland: aanbod middenhuur neemt verder af (16 november 2026)',
+        titleEn: 'Hart van Nederland: mid-rent supply keeps falling (Dutch)',
+        url: 'https://www.hartvannederland.nl/economie/wonen/artikelen/steeds-meer-huurders-lopen-vast-aanbod-neemt-verder-af',
+      },
+      {
+        title: 'Pararius: huurmonitor derde kwartaal 2026',
+        titleEn: 'Pararius: rent monitor Q3 2026',
+        url: 'https://www.pararius.com/news/most-expensive-rental-homes-now-sold-most-often',
+      },
+      {
+        title: 'Rijksoverheid: maximale huurverhoging 2026',
+        titleEn: 'Dutch government: maximum rent increase 2026 (Dutch)',
+        url: 'https://www.rijksoverheid.nl/actueel/nieuws/2025/12/15/maximale-huurverhoging-2026-in-sociale-sector-41-middenhuur-61-en-vrije-sector-44',
+      },
+      {
+        title: 'Fraudehelpdesk: een dak boven je hoofd of van je centen beroofd?',
+        titleEn: 'Fraudehelpdesk: rental fraud campaign (Dutch)',
+        url: 'https://www.fraudehelpdesk.nl/campagnes/een-dak-boven-je-hoofd-of-van-je-centen-beroofd/',
+      },
+      {
+        title: 'NL Times: nepadvertenties op TikTok en meldingen bij de Fraudehelpdesk',
+        titleEn: 'NL Times: fake TikTok housing ads drive fraud reports',
+        url: 'https://nltimes.nl/2026/08/10/fake-tiktok-housing-ads-drive-fraud-reports-700',
+      },
+      {
+        title: 'Huurcommissie: huurprijscheck',
+        titleEn: 'Huurcommissie: rent check (Dutch)',
+        url: 'https://www.huurcommissie.nl/support/huurprijscheck/huurprijscheck-zelfstandige-woonruimte',
+      },
+    ],
+  },
+  {
     slug: 'veilig-zoeken-met-huurplatforms',
     published: '2026-11-30',
     modified: '2026-11-30',
