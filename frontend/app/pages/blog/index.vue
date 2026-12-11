@@ -140,8 +140,8 @@ useHead(() => ({
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0.9rem;
-  max-width: 52rem;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 }
 
 .blog-card {
@@ -150,7 +150,9 @@ useHead(() => ({
 }
 
 .blog-card__link {
-  display: block;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   padding: clamp(1.15rem, 3vw, 1.6rem);
   border-radius: var(--radius-lg);
   color: inherit;

@@ -7,17 +7,24 @@
  *
  * Inhoud is opgebouwd uit blokken (geen HTML), zodat er niets via v-html op de pagina komt.
  * Schrijf claims van platforms als hun eigen woorden ("volgens Huurwoningen.nl ...") en
- * link altijd naar de bron.
+ * link altijd naar de bron. Elke post heeft minstens één bron, en elk cijfer krijgt een `cite`.
  */
 
 export const BLOG_PATH = '/blog'
 
+/**
+ * Bronverwijzing: nummers (vanaf 1) in `sources` van dezelfde post. Op de pagina wordt dat [1], [2]
+ * met een link naar de bronnenlijst. Elk cijfer of citaat van een ander krijgt een `cite`.
+ */
+export type Cite = number[]
+
 export type BlogBlock =
-  | { type: 'p', text: string }
+  | { type: 'p', text: string, cite?: Cite }
   | { type: 'h2', text: string }
-  | { type: 'ul', items: string[] }
-  | { type: 'note', title: string, text: string }
-  | { type: 'cta', text: string, to: string }
+  | { type: 'ul', items: string[], cite?: (Cite | undefined)[] }
+  | { type: 'note', title: string, text: string, cite?: Cite }
+  /** Knop. Op desktop staat hij met `lead` in de zijkolom, op mobiel in de tekst. */
+  | { type: 'cta', text: string, to: string, lead?: string }
 
 export interface BlogPostContent {
   title: string
@@ -67,23 +74,28 @@ export const blogPosts: BlogPost[] = [
         { type: 'h2', text: 'De huurgrenzen gaan omhoog' },
         {
           type: 'p',
+          cite: [1],
           text: 'Vanaf 1 januari 2027 ligt de grens voor sociale huur op €959,71 per maand. Dat bedrag hoort bij 143 punten in het woningwaarderingsstelsel, het puntenstelsel. In 2026 was de grens €932,93. De bovengrens voor gereguleerde middenhuur, bij 186 punten, gaat van €1.228,07 naar €1.263,32.',
         },
         {
           type: 'p',
+          cite: [1],
           text: 'Heeft een woning 186 punten of minder, dan mag de verhuurder niet meer vragen dan de maximale huur die bij dat aantal punten hoort. Pas daarboven begint de vrije sector.',
         },
         {
           type: 'p',
+          cite: [1, 6],
           text: 'Hoeveel de huur in de vrije sector in 2027 maximaal omhoog mag, is nog niet bekend. Volgens Homefinance wordt dat halverwege december duidelijk. Het maximum is het laagste van twee cijfers: de inflatie plus 1 procentpunt, of de cao-loonstijging plus 1 procentpunt. Tot die tijd geldt het maximum van 2026: 4,4%.',
         },
         { type: 'h2', text: 'Het puntenstelsel verandert' },
         {
           type: 'p',
+          cite: [2],
           text: 'Ook het puntenstelsel zelf wordt op 1 januari 2027 aangepast. Het besluit staat in het Staatsblad (2026, 267). Er verandert het volgende:',
         },
         {
           type: 'ul',
+          cite: [[3], [3], [2, 3], [2]],
           items: [
             'Woningen zonder balkon, tuin of andere buitenruimte krijgen daarvoor geen minpunten meer.',
             'Voor een deel van de woningen waarbij de punten voor de WOZ-waarde aan een maximum vastzitten, komt een aparte prijsopslag.',
@@ -93,33 +105,39 @@ export const blogPosts: BlogPost[] = [
         },
         {
           type: 'p',
+          cite: [9],
           text: 'Twijfel je of je huur past bij het aantal punten van je woning? Met de huurprijscheck van de Huurcommissie reken je dat zelf na.',
         },
         { type: 'h2', text: 'Minder middenhuurwoningen verhuurd' },
         {
           type: 'p',
+          cite: [4],
           text: 'In het derde kwartaal van 2026 werden ruim 16% minder middenhuurwoningen verhuurd dan een jaar eerder. Dat blijkt uit cijfers van makelaarsverenigingen NVM en VGM NL, waar Hart van Nederland over schreef. De belangrijkste reden: eigenaren verkopen hun huurwoningen of halen ze uit de verhuur. Andere woningen worden na een verbouwing in de duurdere vrije sector aangeboden.',
         },
         { type: 'h2', text: 'Terugblik: zo was 2026' },
         {
           type: 'p',
+          cite: [5],
           text: 'Volgens Pararius betaalde een nieuwe huurder in de vrije sector in het derde kwartaal gemiddeld €1.914 per maand. Dat is 2,4% meer dan een jaar eerder. Per vierkante meter ging de prijs met 4,4% omhoog, naar €20,92.',
         },
         {
           type: 'p',
+          cite: [5],
           text: 'Er kwamen in dat kwartaal via Pararius 13.517 huurwoningen op de markt, 12,9% minder dan een jaar eerder. In het goedkoopste deel van de vrije sector, tussen €1.228 en €1.500 per maand, werden 23% minder woningen verhuurd. In het segment tussen €1.500 en €2.000 werden er juist meer verhuurd.',
         },
         {
           type: 'p',
+          cite: [6],
           text: 'Voor zittende huurders gold in 2026 een maximale huurverhoging van 4,1% in de sociale huur, 6,1% in de middenhuur en 4,4% in de vrije sector.',
         },
         { type: 'h2', text: 'Huurfraude: nieuwe trucs' },
         {
           type: 'p',
-          text: 'Oplichters waren dit jaar vooral in de zomer actief, als veel studenten een kamer zoeken voor het nieuwe studiejaar. Officiële cijfers over heel 2026 zijn er niet. Twee trucs kwamen dit jaar vaak in het nieuws.',
+          text: 'Officiële cijfers over huurfraude in heel 2026 zijn er nog niet. Twee trucs kwamen dit jaar vaak in het nieuws.',
         },
         {
           type: 'ul',
+          cite: [[7], [8]],
           items: [
             'Oplichting na een echte bezichtiging. De oplichter huurt of leent een woning voor een paar dagen, laat je die bekijken en vraagt meteen een contract te tekenen en borg te betalen. De Fraudehelpdesk waarschuwt hiervoor. Ook na een bezichtiging kun je dus nog opgelicht worden.',
             'Nepkamers op TikTok. De Fraudehelpdesk kreeg in de eerste helft van 2026 175 meldingen over nepadvertenties voor studentenkamers op TikTok, tegen 21 in het halfjaar daarvoor. Vaak gebruiken de oplichters foto’s van Pararius en vragen ze geld voor een bezichtiging.',
@@ -128,6 +146,7 @@ export const blogPosts: BlogPost[] = [
         {
           type: 'note',
           title: 'Twijfel je over een advertentie?',
+          cite: [7],
           text: 'Betaal niets voor je de verhuurder hebt gecheckt en een getekend contract hebt. Vraagt iemand geld voor een bezichtiging of een reservering, stop dan. Voor je tekent, kun je in het Kadaster nakijken wie de eigenaar van de woning is.',
         },
         {
@@ -136,10 +155,11 @@ export const blogPosts: BlogPost[] = [
         },
         { type: 'cta', text: 'Check een advertentie', to: '/check' },
         {
-          type: 'p',
-          text: 'In onze gids over oplichting herkennen staan meer signalen en tips.',
+          type: 'cta',
+          lead: 'In onze gids over oplichting herkennen staan meer signalen en tips.',
+          text: 'Oplichting herkennen',
+          to: '/oplichting-woning-herkennen',
         },
-        { type: 'cta', text: 'Oplichting herkennen', to: '/oplichting-woning-herkennen' },
       ],
     },
     en: {
@@ -158,23 +178,28 @@ export const blogPosts: BlogPost[] = [
         { type: 'h2', text: 'Rent limits go up' },
         {
           type: 'p',
+          cite: [1],
           text: 'From 1 January 2027 the limit for social housing is €959.71 per month. That amount belongs to 143 points in the home valuation system (WWS), the points system. In 2026 the limit was €932.93. The upper limit for regulated mid-rent, at 186 points, goes from €1,228.07 to €1,263.32.',
         },
         {
           type: 'p',
+          cite: [1],
           text: 'If a home has 186 points or fewer, the landlord may not charge more than the maximum rent for that number of points. The free sector only starts above that.',
         },
         {
           type: 'p',
+          cite: [1, 6],
           text: 'The maximum rent increase for the free sector in 2027 is not known yet. According to Homefinance it will be announced in mid-December. The maximum is the lower of two numbers: inflation plus 1 percentage point, or collective wage growth plus 1 percentage point. Until then the 2026 maximum of 4.4% applies.',
         },
         { type: 'h2', text: 'The points system changes' },
         {
           type: 'p',
+          cite: [2],
           text: 'The points system itself also changes on 1 January 2027. The decree was published in the Staatsblad (2026, 267). This is what changes:',
         },
         {
           type: 'ul',
+          cite: [[3], [3], [2, 3], [2]],
           items: [
             'Homes without a balcony, garden or other outdoor space no longer get minus points for it.',
             'Some homes whose points for the WOZ value are capped get a separate price surcharge.',
@@ -184,33 +209,39 @@ export const blogPosts: BlogPost[] = [
         },
         {
           type: 'p',
+          cite: [9],
           text: 'Not sure whether your rent matches the points of your home? You can work it out yourself with the Huurcommissie’s rent check.',
         },
         { type: 'h2', text: 'Fewer mid-rent homes let' },
         {
           type: 'p',
+          cite: [4],
           text: 'In the third quarter of 2026, just over 16% fewer mid-rent homes were let than a year earlier. That is according to figures from the estate agent associations NVM and VGM NL, reported by Hart van Nederland. The main reason: owners sell their rental homes or take them off the rental market. Other homes are renovated and then offered in the more expensive free sector.',
         },
         { type: 'h2', text: 'Looking back: 2026' },
         {
           type: 'p',
+          cite: [5],
           text: 'According to Pararius, a new tenant in the free sector paid an average of €1,914 per month in the third quarter, 2.4% more than a year before. Per square metre the price rose 4.4%, to €20.92.',
         },
         {
           type: 'p',
+          cite: [5],
           text: 'In that quarter, 13,517 rental homes came on the market through Pararius, 12.9% fewer than a year earlier. In the cheapest part of the free sector, between €1,228 and €1,500 per month, 23% fewer homes were let. In the €1,500 to €2,000 segment, more homes were let.',
         },
         {
           type: 'p',
+          cite: [6],
           text: 'For sitting tenants, the maximum rent increase in 2026 was 4.1% for social housing, 6.1% for mid-rent and 4.4% for the free sector.',
         },
         { type: 'h2', text: 'Rental fraud: new tricks' },
         {
           type: 'p',
-          text: 'Scammers were most active this summer, when many students look for a room for the new academic year. There are no official figures for all of 2026. Two tricks were often in the news this year.',
+          text: 'There are no official figures on rental fraud for all of 2026 yet. Two tricks were often in the news this year.',
         },
         {
           type: 'ul',
+          cite: [[7], [8]],
           items: [
             'Fraud after a real viewing. The scammer rents or borrows a home for a few days, shows it to you and asks you to sign a contract and pay a deposit straight away. The Fraudehelpdesk warns about this. So you can still be scammed after a viewing.',
             'Fake rooms on TikTok. The Fraudehelpdesk received 175 reports about fake student room listings on TikTok in the first half of 2026, up from 21 in the six months before. The scammers often use photos from Pararius and ask for money for a viewing.',
@@ -219,6 +250,7 @@ export const blogPosts: BlogPost[] = [
         {
           type: 'note',
           title: 'Unsure about a listing?',
+          cite: [7],
           text: 'Do not pay anything before you have checked the landlord and have a signed contract. If someone asks for money for a viewing or a reservation, stop. Before you sign, you can look up the owner of the home in the Kadaster (land registry).',
         },
         {
@@ -227,10 +259,11 @@ export const blogPosts: BlogPost[] = [
         },
         { type: 'cta', text: 'Check a listing', to: '/check' },
         {
-          type: 'p',
-          text: 'Our guide to spotting rental fraud has more signals and tips.',
+          type: 'cta',
+          lead: 'Our guide to spotting rental fraud has more signals and tips.',
+          text: 'Spot rental fraud',
+          to: '/oplichting-woning-herkennen',
         },
-        { type: 'cta', text: 'Spot rental fraud', to: '/oplichting-woning-herkennen' },
       ],
     },
     sources: [
@@ -306,20 +339,24 @@ export const blogPosts: BlogPost[] = [
         { type: 'h2', text: 'Wat Huurwoningen.nl zegt' },
         {
           type: 'p',
+          cite: [1],
           text: 'Huurwoningen.nl schrijft op zijn veiligheidspagina dat het zelf geen woningen verhuurt. Het platform vraagt je daarom nooit om borg, huur of een andere betaling voor een woning. Ook vragen ze volgens die pagina nooit via een privébericht, e-mail, sms of WhatsApp om geld, je wachtwoord of je betaalgegevens.',
         },
         {
           type: 'p',
+          cite: [1],
           text: 'Volgens Huurwoningen.nl bekijkt hun team advertenties van particuliere verhuurders voordat die online gaan. Ze zeggen er zelf bij dat geen enkele controle elke oplichter tegenhoudt. Dat is eerlijk, en het betekent dat je zelf ook moet blijven opletten.',
         },
         {
           type: 'note',
           title: 'Krijg je een bericht namens een platform?',
+          cite: [1],
           text: 'Vraagt iemand namens een huurplatform om geld of inloggegevens, dan is dat volgens Huurwoningen.nl niet van hen. Let ook op nepaccounts op social media die de naam van een platform gebruiken. Op de site van het platform zelf staat welke kanalen echt zijn.',
         },
         { type: 'h2', text: 'Wat Pararius zegt' },
         {
           type: 'p',
+          cite: [2, 3],
           text: 'Pararius heeft een pagina over het voorkomen van oplichting en een nieuwsbericht over wat het platform zelf doet tegen fraude. De links staan onderaan dit stuk. Lees die pagina’s zelf voor de actuele stand; platforms passen hun aanpak regelmatig aan.',
         },
         { type: 'h2', text: 'Waar het advies op neerkomt' },
@@ -329,6 +366,7 @@ export const blogPosts: BlogPost[] = [
         },
         {
           type: 'ul',
+          cite: [[1, 2], [1], [1, 4], [2], [1, 5, 6]],
           items: [
             'Betaal pas borg of huur na een bezichtiging en een getekend huurcontract.',
             'Gebruik geen anonieme betaalwijzen zoals Western Union of MoneyGram, en geen cryptomunten.',
@@ -375,20 +413,24 @@ export const blogPosts: BlogPost[] = [
         { type: 'h2', text: 'What Huurwoningen.nl says' },
         {
           type: 'p',
+          cite: [1],
           text: 'Huurwoningen.nl writes on its safety page that it does not rent out homes itself. So the platform never asks you for a deposit, rent or any other payment for a home. According to that page, they also never ask for money, your password or payment details through a private message, email, text or WhatsApp.',
         },
         {
           type: 'p',
+          cite: [1],
           text: 'According to Huurwoningen.nl, their team reviews listings from private landlords before they go online. They add that no check stops every scammer. That is honest, and it means you still need to stay alert yourself.',
         },
         {
           type: 'note',
           title: 'Got a message on behalf of a platform?',
+          cite: [1],
           text: 'If someone asks for money or login details on behalf of a rental platform, Huurwoningen.nl says it is not them. Also watch out for fake social media accounts using a platform’s name. The platform’s own website lists which channels are real.',
         },
         { type: 'h2', text: 'What Pararius says' },
         {
           type: 'p',
+          cite: [2, 3],
           text: 'Pararius has a page on preventing fraud and a news item about what the platform itself does against it. The links are at the bottom of this post. Read those pages yourself for the current situation; platforms update their approach regularly.',
         },
         { type: 'h2', text: 'What the advice comes down to' },
@@ -398,6 +440,7 @@ export const blogPosts: BlogPost[] = [
         },
         {
           type: 'ul',
+          cite: [[1, 2], [1], [1, 4], [2], [1, 5, 6]],
           items: [
             'Only pay a deposit or rent after a viewing and a signed rental contract.',
             'Do not use anonymous payment methods such as Western Union or MoneyGram, or crypto.',
@@ -458,6 +501,22 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ]
+
+if (import.meta.dev) {
+  for (const post of blogPosts) {
+    if (!post.sources.length)
+      console.warn(`[blog] ${post.slug} heeft geen bronnen`)
+    for (const lang of ['nl', 'en'] as const) {
+      for (const b of post[lang].blocks) {
+        const nums = b.type === 'ul' ? (b.cite ?? []).flat() : 'cite' in b ? (b.cite ?? []) : []
+        for (const n of nums) {
+          if (!n || n < 1 || n > post.sources.length)
+            console.warn(`[blog] ${post.slug} (${lang}) verwijst naar bron ${n}, die bestaat niet`)
+        }
+      }
+    }
+  }
+}
 
 export function findBlogPost(slug: string): BlogPost | undefined {
   return blogPosts.find(p => p.slug === slug)
