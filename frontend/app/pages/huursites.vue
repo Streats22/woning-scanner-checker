@@ -76,6 +76,10 @@
                   :aria-label="t('sites.costAria.' + site.cost)"
                 >{{ t('sites.cost' + capitalize(site.cost)) }}</span>
               </div>
+              <p v-if="site.paidOption" class="sites-item__cities">
+                <span class="sites-item__cities-label">{{ t('sites.paidOptionLabel') }}:</span>
+                <span class="sites-item__plus">{{ site.paidOption }}</span>
+              </p>
               <p v-if="site.cities && site.cities.length" class="sites-item__cities">
                 <span class="sites-item__cities-label">{{ t('sites.citiesLabel') }}:</span>
                 {{ site.cities.join(' · ') }}
@@ -424,6 +428,20 @@ html.dark .sites-chip--on:hover {
   font-size: 0.93rem;
   line-height: 1.5;
   color: var(--text-secondary);
+}
+
+.sites-item__plus {
+  margin-left: 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--risk-mid);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--risk-mid);
+  white-space: nowrap;
 }
 
 .sites-cost {
