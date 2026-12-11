@@ -256,7 +256,8 @@
     "menuClose": "Menu sluiten",
     "menuSectionPages": "Pagina’s",
     "menuSectionLanguage": "Taal",
-    "menuSectionAppearance": "Weergave"
+    "menuSectionAppearance": "Weergave",
+    "blog": "Blog"
   },
   "sites": {
     "metaTitle": "Betrouwbare huurwebsites in Nederland: gratis en freemium | De Huur Radar",
@@ -401,6 +402,23 @@
     "breadcrumbAria": "Kruimelpad",
     "keywords": "oplichting woning, oplichting huurwoning herkennen, scam woning, pas op scam woning, nep huurwoning, nep huuradvertentie, woningadvertentie betrouwbaar, huuradvertentie checken, huurfraude herkennen, kamer oplichting",
     "faqLink": "Lees ook de gids: oplichting met huurwoningen herkennen"
+  },
+  "blog": {
+    "metaTitle": "Blog over veilig huren en huurfraude | De Huur Radar",
+    "metaDescription": "Nieuws en tips van De Huur Radar: samenwerking met huurplatforms, nieuwe trucs van oplichters en hoe je veilig een huurwoning zoekt.",
+    "eyebrow": "Blog",
+    "title": "Nieuws en tips over veilig huren",
+    "lead": "Korte stukken over nieuwe trucs van oplichters, wat huurplatforms zelf adviseren en hoe je veilig een woning of kamer zoekt.",
+    "readMore": "Lees verder",
+    "minutes": "{n} min lezen",
+    "published": "Gepubliceerd",
+    "updated": "Bijgewerkt",
+    "back": "Alle blogposts",
+    "sourcesTitle": "Bronnen",
+    "sourcesIntro": "Wat we over platforms schrijven komt van hun eigen pagina’s. Lees die zelf voor de actuele stand.",
+    "empty": "Er staan nog geen blogposts online.",
+    "notFound": "Deze blogpost bestaat niet (meer).",
+    "keywords": "blog huurfraude, veilig huren, huurplatforms tips, oplichting huurwoning, Pararius oplichting, Huurwoningen.nl veilig huren"
   },
   "apply": {
     "metaTitle": "Huurplatform aanmelden voor de tips over veilig huren | De Huur Radar",
