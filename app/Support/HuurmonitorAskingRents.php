@@ -34,13 +34,34 @@ final class HuurmonitorAskingRents
      */
     public static function forCity(?string $city): ?array
     {
-        if (! config('listing.huurmonitor.enabled')) {
+        $edition = self::currentEdition();
+        $canonical = RentBenchmarkMap::resolveCanonicalCity($city);
+        $row = $canonical !== null ? (self::rows()[$canonical] ?? null) : null;
+        if ($edition === null || $row === null || (int) $row['nieuw_aanbod'] < self::MIN_LISTINGS) {
             return null;
         }
 
-        $canonical = RentBenchmarkMap::resolveCanonicalCity($city);
-        $row = $canonical !== null ? (self::rows()[$canonical] ?? null) : null;
-        if ($row === null || (int) $row['nieuw_aanbod'] < self::MIN_LISTINGS) {
+        return [
+            'period' => $edition['period'],
+            'listings' => (int) $row['nieuw_aanbod'],
+            'median_rent_eur' => (int) $row['mediaan_huur'],
+            'cheapest_quarter_eur' => (int) $row['p25_huur'],
+            'median_surface_m2' => (int) $row['mediaan_m2'],
+            'median_per_m2_eur' => (float) $row['mediaan_huur_per_m2'],
+            'source_name' => $edition['source_name'],
+            'source_url' => $edition['source_url'],
+        ];
+    }
+
+    /**
+     * De editie die nu getoond mag worden, of null als de Huurmonitor uitstaat of verouderd is.
+     *
+     * @return array{period: string, source_name: string, source_url: string}|null
+     */
+    public static function currentEdition(): ?array
+    {
+        $row = array_values(self::rows())[0] ?? null;
+        if (! config('listing.huurmonitor.enabled') || $row === null) {
             return null;
         }
 
@@ -55,11 +76,6 @@ final class HuurmonitorAskingRents
 
         return [
             'period' => $period,
-            'listings' => (int) $row['nieuw_aanbod'],
-            'median_rent_eur' => (int) $row['mediaan_huur'],
-            'cheapest_quarter_eur' => (int) $row['p25_huur'],
-            'median_surface_m2' => (int) $row['mediaan_m2'],
-            'median_per_m2_eur' => (float) $row['mediaan_huur_per_m2'],
             'source_name' => self::SOURCE_NAME,
             'source_url' => self::EDITION_URL.$period,
         ];

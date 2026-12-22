@@ -63,6 +63,20 @@ class HuurmonitorAskingRentsTest extends TestCase
         $this->assertNull(HuurmonitorAskingRents::forCity('Amsterdam'));
     }
 
+    public function test_market_sources_endpoint_follows_the_same_switch(): void
+    {
+        $this->getJson('/api/market-sources')
+            ->assertOk()
+            ->assertExactJson(['huurmonitor' => [
+                'period' => '2026-11',
+                'source_name' => 'Huurwens Huurmonitor',
+                'source_url' => 'https://huurwens.nl/huurmonitor/2026-11',
+            ]]);
+
+        config(['listing.huurmonitor.enabled' => false]);
+        $this->getJson('/api/market-sources')->assertOk()->assertExactJson(['huurmonitor' => null]);
+    }
+
     public function test_facts_leave_out_asking_rents_for_rooms(): void
     {
         $this->assertNull($this->factsFor('Kamer te huur in Amsterdam, gedeelde keuken, € 900 per maand.')['asking_rents']);

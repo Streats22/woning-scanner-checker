@@ -137,6 +137,7 @@
               <strong>{{ t('howItWorks.benchmarkTitle') }}</strong>
               {{ ' ' + t('howItWorks.benchmarkBody') }}
             </p>
+            <HuurmonitorCredit class="body-text muted how-benchmark" />
             <p class="body-text muted how-disclaimer">{{ t('howItWorks.disclaimer') }}</p>
           </div>
         </details>

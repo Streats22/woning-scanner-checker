@@ -91,6 +91,9 @@
     "ctaToCheck": "Naar de analyse",
     "ctaFaq": "FAQ & bronnen"
   },
+  "huurmonitorCredit": {
+    "text": "In het resultaat tonen we ook actuele vraagprijzen per stad uit de {source} (CC BY 4.0). Die cijfers zijn extra informatie en tellen niet mee in de risicoscore."
+  },
   "howItWorks": {
     "title": "Wat doen wij en hoe komt de score tot stand?",
     "lead": "We geven een risicoscore tussen 0 en 100 op basis van vaste regels. Hieronder staan precies de stappen en punten die de server gebruikt.",

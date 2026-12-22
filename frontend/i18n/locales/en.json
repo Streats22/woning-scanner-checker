@@ -91,6 +91,9 @@
     "ctaToCheck": "Go to analysis",
     "ctaFaq": "FAQ & sources"
   },
+  "huurmonitorCredit": {
+    "text": "The result also shows current asking rents per city from the {source} (CC BY 4.0). These figures are extra information and do not count towards the risk score."
+  },
   "howItWorks": {
     "title": "What we do and how the score is built",
     "lead": "We give a risk score from 0 to 100 using fixed rules. Below are the exact steps and points the server uses.",
