@@ -206,6 +206,21 @@
               <p class="benchmark-focus__intro body-text">{{ benchmarkIntro }}</p>
               <p v-if="benchmarkVerdict" class="benchmark-focus__verdict body-text">{{ benchmarkVerdict }}</p>
             </div>
+            <div v-if="askingRents" class="asking-rents">
+              <h3 class="asking-rents__title font-display">{{ t('result.askingRentsHeading') }}</h3>
+              <p class="body-text">{{ askingRents.line }}</p>
+              <p class="asking-rents__note body-text muted">
+                {{ askingRents.note }}
+                {{ t('result.askingRentsSource') }}:
+                <a
+                  class="asking-rents__link"
+                  :href="askingRents.sourceUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{{ askingRents.sourceLabel }}</a>
+                (CC BY 4.0).
+              </p>
+            </div>
             <dl class="facts-grid">
               <dt class="facts-grid__dt">{{ t('result.listingFactsCity') }}</dt>
               <dd class="facts-grid__dd">{{ result.listing_facts.city ?? emDash }}</dd>
@@ -450,6 +465,17 @@ type DwellingFacts = {
   signals: string[]
 }
 
+type AskingRents = {
+  period: string
+  listings: number
+  median_rent_eur: number
+  cheapest_quarter_eur: number
+  median_surface_m2: number
+  median_per_m2_eur: number
+  source_name: string
+  source_url: string
+}
+
 type ListingFacts = {
   city: string | null
   street: string | null
@@ -462,6 +488,8 @@ type ListingFacts = {
   benchmark_diff_percent: number | null
   benchmark_city: string | null
   benchmark_scope: 'national' | 'municipality'
+  /** Vraagprijzen uit de Huurwens Huurmonitor; null bij kamers, sociale huur of te weinig aanbod. */
+  asking_rents?: AskingRents | null
   dwelling?: DwellingFacts
   surface_m2?: number | null
   price_per_m2_month_eur?: number | null
@@ -643,6 +671,32 @@ const benchmarkVerdict = computed(() => {
     return t('result.benchmarkVerdictAround', { pct: d })
 
   return t('result.benchmarkVerdictAbove', { pct: d })
+})
+
+const askingRents = computed(() => {
+  const f = result.value?.listing_facts
+  const rents = f?.asking_rents
+  if (!f || !rents)
+    return null
+  const intlLocale = locale.value === 'nl' ? 'nl-NL' : 'en-GB'
+  const period = new Intl.DateTimeFormat(intlLocale, { month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${rents.period}-01T00:00:00Z`))
+  const line = t('result.askingRentsLine', {
+    city: f.city ?? '',
+    period,
+    median: formatFactsPrice(rents.median_rent_eur),
+    surface: rents.median_surface_m2,
+    perM2: new Intl.NumberFormat(intlLocale, { style: 'currency', currency: 'EUR' }).format(rents.median_per_m2_eur),
+    quarter: formatFactsPrice(rents.cheapest_quarter_eur),
+  })
+  const isLow = f.price_eur != null && f.price_eur < rents.cheapest_quarter_eur
+
+  return {
+    line: isLow ? `${line} ${t('result.askingRentsLowPrice')}` : line,
+    note: t('result.askingRentsNote', { n: new Intl.NumberFormat(intlLocale).format(rents.listings) }),
+    sourceUrl: rents.source_url,
+    sourceLabel: `${rents.source_name}, ${period}`,
+  }
 })
 
 const howSteps = computed(() => [
@@ -1576,6 +1630,29 @@ html.dark .benchmark-focus {
 .benchmark-focus__verdict {
   margin-bottom: 0;
   font-weight: 700;
+}
+
+.asking-rents {
+  margin: 0 0 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+}
+
+.asking-rents__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.asking-rents__link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.asking-rents__note {
+  margin-bottom: 0;
+  font-size: 0.9rem;
 }
 
 .facts-grid {
