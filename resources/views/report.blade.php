@@ -192,6 +192,10 @@
             </div>
         @endif
 
+        @if (! empty($listingFacts['asking_rents']))
+            <x-listing-asking-rents :rents="$listingFacts['asking_rents']" :price="$listingFacts['price_eur'] ?? null" :city="$listingFacts['city']" variant="web" />
+        @endif
+
         @if (count($breakdown))
             <div class="card">
                 <h2>Risico per onderdeel</h2>
