@@ -5,6 +5,7 @@ import {
   writeConsent,
   type ConsentRecord,
 } from '~/utils/privacy-consent'
+import { PRIVACY_PATH } from '~/data/privacy'
 
 /**
  * AVG/ePrivacy: gedeelde state (useState) voor cookiemelding + footer-link.
@@ -15,7 +16,11 @@ export function useCookieConsent() {
 
   const needsChoice = computed(() => consent.value === null)
 
-  const showDialog = computed(() => needsChoice.value || settingsOpen.value)
+  /** Op de privacyverklaring geen melding over de tekst: je moet die kunnen lezen voor je kiest. */
+  const { currentRoute } = useRouter()
+  const onPrivacyPage = computed(() => currentRoute.value.path.replace(/\/$/, '') === PRIVACY_PATH)
+
+  const showDialog = computed(() => settingsOpen.value || (needsChoice.value && !onPrivacyPage.value))
 
   function acceptFunctional(currentLocale: string) {
     const record = writeConsent(true)

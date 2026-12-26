@@ -56,6 +56,9 @@
             </div>
             <p class="cookie-panel__api-note">{{ t('cookies.apiNote') }}</p>
             <p class="cookie-panel__fonts-note">{{ t('cookies.fontsNote') }}</p>
+            <p class="cookie-panel__legal">
+              <NuxtLink :to="localePath('/privacy')" @click="settingsOpen = false">{{ t('footer.privacy') }}</NuxtLink>
+            </p>
             <p class="cookie-panel__legal">{{ t('cookies.legalNote') }}</p>
           </div>
           </Transition>
@@ -79,7 +82,8 @@
 import { getCookieTableRows } from '~/utils/cookie-table-rows'
 
 const { t, locale } = useI18n()
-const { showDialog, acceptFunctional, necessaryOnly } = useCookieConsent()
+const localePath = useLocalePath()
+const { showDialog, settingsOpen, acceptFunctional, necessaryOnly } = useCookieConsent()
 const gaConfigured = computed(() => !!useRuntimeConfig().public.googleAnalyticsId?.trim())
 
 const titleId = 'wsc-cookie-title'

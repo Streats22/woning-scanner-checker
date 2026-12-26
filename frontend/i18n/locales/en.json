@@ -247,8 +247,8 @@
     "guide": "Spot a scam",
     "faq": "FAQ & sources",
     "navHome": "De Huur Radar home",
-    "langNl": "Switch to Dutch",
-    "langEn": "Switch to English",
+    "langNl": "NL, switch to Dutch",
+    "langEn": "EN, switch to English",
     "langNlShort": "NL",
     "langEnShort": "EN",
     "menuTitle": "Menu",
@@ -343,6 +343,7 @@
     "staleCacheHint": "Site not loading? Refresh or clear site data for dehuurradar.nl (see FAQ question 10).",
     "note": "De Huur Radar gives a risk indication using fixed rules, with an optional short AI summary. It is not a substitute for your own checks or legal advice.",
     "madeBy": "Made by ",
+    "privacy": "Privacy statement",
     "contactLabel": "Contact: ",
     "buildIdTitle": "Timestamp of the last frontend build on this server (compare with local)"
   },
