@@ -3,7 +3,7 @@
     <a href="#main-content" class="skip-link">{{ t('a11y.skipToContent') }}</a>
     <header class="topbar">
       <div class="topbar__inner wsc-container">
-        <NuxtLink :to="localePath('/')" class="brand brand--link" :aria-label="t('header.navHome')">
+        <NuxtLink :to="localePath('/')" class="brand brand--link">
           <span class="brand__mark">
             <BrandMark :size="40" decorative />
           </span>
@@ -360,6 +360,7 @@
             <NuxtLink class="footer__nav-link" :to="localePath('/blog')">{{ t('header.blog') }}</NuxtLink>
             <NuxtLink class="footer__nav-link" :to="localePath('/faq')">{{ t('header.faq') }}</NuxtLink>
             <NuxtLink class="footer__nav-link" :to="localePath('/aanmelden-huurplatform')">{{ t('apply.footerLink') }}</NuxtLink>
+            <NuxtLink class="footer__nav-link" :to="localePath('/privacy')">{{ t('footer.privacy') }}</NuxtLink>
             <button type="button" class="footer__nav-link footer__cookie" @click="openCookieSettings">
               {{ t('cookies.openSettings') }}
             </button>

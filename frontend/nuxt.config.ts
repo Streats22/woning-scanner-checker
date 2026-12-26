@@ -199,26 +199,24 @@ export default defineNuxtConfig({
       pwaSwEnabled: process.env.NUXT_PUBLIC_ENABLE_PWA_SW === '1',
       /**
        * GA4 measurement ID (G-…). Leeg = geen snippet.
-       * Snippet in <head> (Tag Assistant); Consent Mode denied tot functionele opslag; daarna hits.
+       * gtag.js laadt pas na “Functionele opslag toestaan” (plugin 01).
        */
       googleAnalyticsId,
-      /**
-       * Tijdelijk: zonder cookiemodal-kies “functioneel” toch GA meten (Consent update in 01-plugin).
-       * Zet `NUXT_PUBLIC_GA_DEFAULT_APPROVED=0` voor strikte modus (alleen na functionele toestemming).
-       */
-      gaDefaultApproved: process.env.NUXT_PUBLIC_GA_DEFAULT_APPROVED !== '0',
     },
   },
 
   // Voorkomt dat oude HTML (zonder nieuwe /_nuxt/-hashes) te lang gecached wordt door Cloudflare/browser.
   nitro: {
     routeRules: {
+      /** HSTS: browser gebruikt een jaar lang alleen https. Zonder includeSubDomains, zodat subdomeinen er los van staan. */
+      '/**': { headers: { 'strict-transport-security': 'max-age=31536000' } },
       '/': { headers: { 'cache-control': 'private, no-cache, must-revalidate' } },
       '/check': { headers: { 'cache-control': 'private, no-cache, must-revalidate' } },
       '/faq': { headers: { 'cache-control': 'private, no-cache, must-revalidate' } },
       '/oplichting-woning-herkennen': { headers: { 'cache-control': 'private, no-cache, must-revalidate' } },
       '/blog': { headers: { 'cache-control': 'private, no-cache, must-revalidate' } },
       '/blog/**': { headers: { 'cache-control': 'private, no-cache, must-revalidate' } },
+      '/privacy': { headers: { 'cache-control': 'private, no-cache, must-revalidate' } },
       '/aanmelden-huurplatform': { headers: { 'cache-control': 'private, no-cache, must-revalidate' } },
       /** Voorkomt dat een tussen-cache oude sw.js vasthoudt — mobiel krijgt updates sneller door. */
       '/sw.js': { headers: { 'cache-control': 'no-store, must-revalidate' } },

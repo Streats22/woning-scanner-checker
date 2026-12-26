@@ -247,8 +247,8 @@
     "guide": "Oplichting herkennen",
     "faq": "FAQ & bronnen",
     "navHome": "Naar startpagina De Huur Radar",
-    "langNl": "Schakel over naar Nederlands",
-    "langEn": "Schakel over naar English",
+    "langNl": "NL, schakel over naar Nederlands",
+    "langEn": "EN, schakel over naar English",
     "langNlShort": "NL",
     "langEnShort": "EN",
     "menuTitle": "Menu",
@@ -343,6 +343,7 @@
     "staleCacheHint": "Laadt de site niet goed? Vernieuw de pagina of wis sitegegevens voor dehuurradar.nl (zie FAQ vraag 10).",
     "note": "De Huur Radar geeft een risico-indicatie op basis van vaste regels, met optioneel een korte AI-toelichting. Doe daarnaast altijd je eigen onderzoek; dit is geen juridisch advies.",
     "madeBy": "Gemaakt door ",
+    "privacy": "Privacyverklaring",
     "contactLabel": "Contact: ",
     "buildIdTitle": "Tijdstip van de laatste frontend-build op deze server (ter vergelijking met lokaal)"
   },
