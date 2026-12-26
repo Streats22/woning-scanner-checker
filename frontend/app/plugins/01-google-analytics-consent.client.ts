@@ -1,3 +1,5 @@
+import { clearGoogleAnalyticsCookies } from '~/utils/privacy-consent'
+
 /**
  * nuxt-gtag (initMode: manual): laadt gtag.js pas na toestemming.
  * Consent Mode v2: default denied in nuxt.config → hier `update` + page_view bij akkoord.
@@ -11,8 +13,6 @@ export default defineNuxtPlugin(() => {
   if (!id)
     return
 
-  const defaultApproved = useRuntimeConfig().public.gaDefaultApproved === true
-
   const router = useRouter()
   const { consent } = useCookieConsent()
   const { gtag, initialize, disableAnalytics, enableAnalytics } = useGtag()
@@ -20,10 +20,6 @@ export default defineNuxtPlugin(() => {
   let activated = false
 
   function mayUseAnalytics(): boolean {
-    if (consent.value?.functional === false)
-      return false
-    if (defaultApproved)
-      return true
     return consent.value?.functional === true
   }
 
@@ -49,8 +45,11 @@ export default defineNuxtPlugin(() => {
   }
 
   function revokeMeasurement() {
-    if (!activated)
+    // Ook _ga-cookies van eerdere bezoeken wissen zolang er geen toestemming is.
+    if (!activated) {
+      clearGoogleAnalyticsCookies()
       return
+    }
     activated = false
     gtag('consent', 'update', {
       analytics_storage: 'denied',
@@ -59,6 +58,7 @@ export default defineNuxtPlugin(() => {
       ad_personalization: 'denied',
     })
     disableAnalytics()
+    clearGoogleAnalyticsCookies()
   }
 
   watch(
