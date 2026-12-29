@@ -8,7 +8,8 @@
     "shell-quote": "^1.12.0",
     "archiver": {
       "readdir-glob": "^4.0.0"
-    }
+    },
+    "tar": "^8.0.2"
   },
   "scripts": {
     "build": "nuxt build",
