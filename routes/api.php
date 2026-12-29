@@ -9,6 +9,11 @@ Route::get('/health', fn () => response()->json(['ok' => true]));
 // Alleen met de juiste X-Health-Token, anders 404 (CockpitHealthController).
 Route::get('/cockpit-health', \App\Http\Controllers\CockpitHealthController::class)->middleware('throttle:30,1')->name('cockpit.health');
 
+// Welke tijdelijke marktbron de site nu moet vermelden (null = uitgezet of verlopen).
+Route::get('/market-sources', fn () => response()->json([
+    'huurmonitor' => \App\Support\HuurmonitorAskingRents::currentEdition(),
+]))->middleware('throttle:60,1');
+
 Route::post('/analyze', [ListingController::class, 'analyze'])
     ->middleware((string)config('listing.analyze_throttle'));
 

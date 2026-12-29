@@ -35,6 +35,7 @@
                 <summary class="faq-item__summary">{{ t('faq.q' + n) }}</summary>
                 <div class="faq-item__body">
                   <p class="faq-item__text">{{ t('faq.a' + n) }}</p>
+                  <HuurmonitorCredit v-if="n === PRICE_QUESTION_ID" />
                   <ul
                     v-if="n === PLATFORM_QUESTION_ID"
                     class="faq-platforms"
@@ -70,6 +71,7 @@
               </summary>
               <div class="faq-sources-details__panel">
                 <p class="faq-sources__intro">{{ t('faq.sourcesIntro') }}</p>
+                <HuurmonitorCredit class="faq-sources__intro" />
                 <ul class="faq-sources">
                   <li v-for="(src, i) in faqSources" :key="i">
                     <a
@@ -107,6 +109,8 @@ const baseUrl = useWscSiteBase()
 
 /** 14 = tips van huurplatforms zelf, met links uit `platformSafetyPages`. */
 const PLATFORM_QUESTION_ID = 14
+/** 2 = waarom een lage huurprijs een signaal is; hier noemen we ook de bron van de vraagprijzen. */
+const PRICE_QUESTION_ID = 2
 const PLATFORM_ANCHOR = 'huurplatforms'
 
 /**

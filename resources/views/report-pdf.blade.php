@@ -273,6 +273,11 @@
             @endif
         </div>
 
+    @if (! empty($listingFacts['asking_rents']))
+        <h2>{{ __('pdf.asking_rents_heading') }}</h2>
+        <x-listing-asking-rents :rents="$listingFacts['asking_rents']" :price="$listingFacts['price_eur'] ?? null" :city="$listingFacts['city']" variant="pdf" />
+    @endif
+
     @if ($listingFacts)
         <h2>{{ __('pdf.facts_title') }}</h2>
         <table class="facts" cellpadding="0" cellspacing="0">

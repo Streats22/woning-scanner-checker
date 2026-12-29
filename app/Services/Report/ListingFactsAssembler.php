@@ -6,6 +6,7 @@ use App\Data\ParsedListingInput;
 use App\Services\ListingAddressParser;
 use App\Services\ListingDwellingClassifier;
 use App\Support\EnergyLabel;
+use App\Support\HuurmonitorAskingRents;
 use App\Support\RentBenchmarkMap;
 use App\Support\RentPerSquareMeterModel;
 
@@ -66,6 +67,10 @@ final class ListingFactsAssembler
             'benchmark_scope' => $nationalFallback ? 'national' : 'municipality',
             'benchmark_room_monthly_eur' => $priceData['room_average'] ?? null,
             'benchmark_reference_m2' => (int) RentPerSquareMeterModel::REFERENCE_SURFACE_M2,
+            /* De Huurmonitor telt alleen zelfstandige vrije-sectorwoningen, dus niet tonen bij kamers en sociale huur. */
+            'asking_rents' => $dwelling['kind'] === 'room' || $dwelling['rental_sector'] === 'social'
+                ? null
+                : HuurmonitorAskingRents::forCity($canonical),
             'dwelling' => $dwelling,
             'energy_label' => $energyLabel,
             'energy_label_wws_points' => $energyLabel !== null

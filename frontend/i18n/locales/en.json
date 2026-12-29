@@ -91,6 +91,9 @@
     "ctaToCheck": "Go to analysis",
     "ctaFaq": "FAQ & sources"
   },
+  "huurmonitorCredit": {
+    "text": "The result also shows current asking rents per city from the {source} (CC BY 4.0). These figures are extra information and do not count towards the risk score."
+  },
   "howItWorks": {
     "title": "What we do and how the score is built",
     "lead": "We give a risk score from 0 to 100 using fixed rules. Below are the exact steps and points the server uses.",
@@ -184,6 +187,11 @@
     "benchmarkVerdictBelow": "Your price is {pct}% below the model. It can still be suspicious; double-check the listing.",
     "benchmarkVerdictAround": "Your price is about {pct}% from the model, which is roughly what we expect for this area.",
     "benchmarkVerdictAbove": "Your price is {pct}% above the model. That is not a fraud signal; we mainly look for prices that are too good to be true.",
+    "askingRentsHeading": "Current asking rents",
+    "askingRentsLine": "In {city} the median asking rent in {period} was {median} per month, for a median floor area of {surface} m² ({perM2} per m²). The cheapest quarter cost {quarter} at most.",
+    "askingRentsLowPrice": "The price in this listing is below that. That can be right for a small home, but check the listing extra carefully.",
+    "askingRentsNote": "Based on {n} new listings. These are asking prices, not signed contracts, and they do not count towards the risk score.",
+    "askingRentsSource": "Source",
     "listingFactsCity": "City (detected)",
     "listingFactsStreet": "Street / number",
     "listingFactsPrice": "Price in the listing",

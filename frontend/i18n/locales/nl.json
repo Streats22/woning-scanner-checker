@@ -91,6 +91,9 @@
     "ctaToCheck": "Naar de analyse",
     "ctaFaq": "FAQ & bronnen"
   },
+  "huurmonitorCredit": {
+    "text": "In het resultaat tonen we ook actuele vraagprijzen per stad uit de {source} (CC BY 4.0). Die cijfers zijn extra informatie en tellen niet mee in de risicoscore."
+  },
   "howItWorks": {
     "title": "Wat doen wij en hoe komt de score tot stand?",
     "lead": "We geven een risicoscore tussen 0 en 100 op basis van vaste regels. Hieronder staan precies de stappen en punten die de server gebruikt.",
@@ -184,6 +187,11 @@
     "benchmarkVerdictBelow": "Jouw prijs ligt {pct}% onder het model. Dat kan nog steeds verdacht zijn; controleer de advertentie extra.",
     "benchmarkVerdictAround": "Jouw prijs wijkt ongeveer {pct}% af van het model. Dat is ongeveer wat we voor deze regio verwachten.",
     "benchmarkVerdictAbove": "Jouw prijs ligt {pct}% boven het model. Dat is geen fraude-signaal; we letten vooral op prijzen die te mooi zijn om waar te zijn.",
+    "askingRentsHeading": "Actuele vraagprijzen",
+    "askingRentsLine": "In {city} was de mediane vraagprijs in {period} {median} per maand, bij een mediane oppervlakte van {surface} m² ({perM2} per m²). Het goedkoopste kwart kostte hooguit {quarter}.",
+    "askingRentsLowPrice": "De prijs in deze advertentie ligt daaronder. Bij een kleine woning kan dat kloppen, maar controleer de advertentie dan extra goed.",
+    "askingRentsNote": "Gebaseerd op {n} nieuwe advertenties. Dit zijn vraagprijzen, geen afgesloten contracten, en ze tellen niet mee in de risicoscore.",
+    "askingRentsSource": "Bron",
     "listingFactsCity": "Stad (herkenning)",
     "listingFactsStreet": "Straat / huisnummer",
     "listingFactsPrice": "Prijs in advertentie",
